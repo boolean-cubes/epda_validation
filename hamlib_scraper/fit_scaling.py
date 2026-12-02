@@ -9,7 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from scrape_metadata import ACCEPTED, MANIFEST, atomic_write, column_keys, find_counts
+from condensedmatter import summarize_lattices
+from scrape_metadata import (
+    ACCEPTED, DATASET_URLS, MANIFEST, add_dataset_options, atomic_write, column_keys,
+    find_counts, metadata_directory,
+)
 
 MIN_COMPARISON_SIZES = 6
 SCORE_TOLERANCE = 1e-8
@@ -79,8 +83,16 @@ def input_files(root):
     return dict(sorted(groups.items())), manifest
 
 
-def read_family(paths):
-    by_qubits = defaultdict(list)
+@dataclass(frozen=True)
+class Instance:
+    qubits: int
+    terms: int
+    file: str
+    dataset: str
+
+
+def read_instances(paths):
+    records = []
     counts = dict(
         hamiltonians=0, metadata_rows=0, invalid_rows=0,
         duplicate_rows=0, zero_term_rows=0,
@@ -104,37 +116,47 @@ def read_family(paths):
                     counts["invalid_rows"] += 1
                     continue
 
-                if "file" in ids and "dataset" in ids:
-                    file_id = (row[ids["file"]] or "").strip()
-                    dataset_id = (row[ids["dataset"]] or "").strip()
-                    if file_id and dataset_id:
-                        identity = (file_id, dataset_id)
-                        previous = instances.get(identity)
-                        if previous is not None:
-                            if previous[:2] != (qubits, terms):
-                                raise ValueError(
-                                    f"Conflicting counts for {identity} in "
-                                    f"{previous[2]}:{previous[3]} and {path}:{reader.line_num}"
-                                )
-                            counts["duplicate_rows"] += 1
-                            continue
-                        instances[identity] = (qubits, terms, path, reader.line_num)
+                file_id = (row.get(ids.get("file")) or "").strip()
+                dataset_id = (row.get(ids.get("dataset")) or "").strip()
+                if file_id and dataset_id:
+                    identity = (file_id, dataset_id)
+                    previous = instances.get(identity)
+                    if previous is not None:
+                        if previous[:2] != (qubits, terms):
+                            raise ValueError(
+                                f"Conflicting counts for {identity} in "
+                                f"{previous[2]}:{previous[3]} and {path}:{reader.line_num}"
+                            )
+                        counts["duplicate_rows"] += 1
+                        continue
+                    instances[identity] = (qubits, terms, path, reader.line_num)
 
-                by_qubits[qubits].append(terms)
+                records.append(Instance(qubits, terms, file_id, dataset_id))
                 counts["hamiltonians"] += 1
                 counts["zero_term_rows"] += terms == 0
 
+    return counts, records
+
+
+def summarize_sizes(records):
+    by_qubits = defaultdict(list)
+    for record in records:
+        by_qubits[record.qubits].append(record.terms)
     points = []
     for qubits, terms in sorted(by_qubits.items()):
         positive = [count for count in terms if count > 0]
         q1, median, q3 = (None, None, None)
         if positive:
             q1, median, q3 = map(float, np.percentile(positive, (25, 50, 75)))
+        maximum = max(terms)
         points.append(dict(
             qubits=qubits, count=len(terms), positive_count=len(positive),
-            q1=q1, median=median, q3=q3,
+            q1=q1, median=median, q3=q3, max_terms=maximum,
+            max_terms_per_qubit=maximum / qubits,
+            max_log10_pauli_fraction=float(np.log10(maximum) - qubits * np.log10(4))
+            if maximum else None,
         ))
-    return counts, points
+    return points
 
 
 def design(model, n, reference):
@@ -274,16 +296,24 @@ def write_csv(path, columns, rows):
         writer.writerows(rows)
 
 
-def analyze(root, out, *, min_comparison_sizes=MIN_COMPARISON_SIZES, min_improvement=0.10):
+def analyze(root, out, *, dataset=None, min_comparison_sizes=MIN_COMPARISON_SIZES, min_improvement=0.10):
     groups, manifest = input_files(root)
     if not groups:
         raise ValueError(f"No CSV with qubit and term count columns under {root}")
 
+    source_url = manifest["root_url"] if manifest else None
+    source_dataset = next((name for name, url in DATASET_URLS.items() if source_url == url), None)
+    if dataset and source_dataset and dataset != source_dataset:
+        raise ValueError(f"The metadata manifest is for {source_dataset}, not {dataset}.")
+    dataset = dataset or source_dataset
+
     families = []
+    lattice_rows = []
     for family, paths in groups.items():
-        counts, points = read_family(paths)
+        counts, records = read_instances(paths)
+        points = summarize_sizes(records)
         status, selected, fits, strongest = assess(points, min_comparison_sizes, min_improvement)
-        families.append(dict(
+        family_result = dict(
             family=family, metadata_files=[path.name for path in paths], **counts,
             distinct_qubit_sizes=len(points),
             fit_qubit_sizes=sum(point["positive_count"] > 0 for point in points),
@@ -291,10 +321,16 @@ def analyze(root, out, *, min_comparison_sizes=MIN_COMPARISON_SIZES, min_improve
             qubits_max=points[-1]["qubits"] if points else None,
             status=status, selected=selected, fits=fits,
             superpolynomial_comparison=strongest, points=points,
-        ))
+        )
+        if dataset == "condensedmatter":
+            lattice_summary, slices = summarize_lattices(family, records)
+            family_result["lattice_summary"] = lattice_summary
+            lattice_rows.extend(slices)
+        families.append(family_result)
 
     analysis = dict(
-        source_url=manifest["root_url"] if manifest else None,
+        dataset=dataset,
+        source_url=source_url,
         scrape_errors=manifest["errors"] if manifest else [],
         min_comparison_sizes=min_comparison_sizes,
         min_improvement=min_improvement,
@@ -313,6 +349,21 @@ def analyze(root, out, *, min_comparison_sizes=MIN_COMPARISON_SIZES, min_improve
         ({**family, **(family["selected"] or {})} for family in families),
     )
     write_csv(
+        out / "size_summary.csv",
+        ["family", "qubits", "count", "positive_count", "q1", "median", "q3",
+         "max_terms", "max_terms_per_qubit", "max_log10_pauli_fraction"],
+        ({"family": family["family"], **point} for family in families for point in family["points"]),
+    )
+    if dataset == "condensedmatter":
+        write_csv(
+            out / "lattice_series.csv",
+            ["family", "lattice", "boundary", "shape", "coupling", "encoding", "cutoff",
+             "hamiltonians", "qubit_sizes", "qubits_min", "qubits_max", "max_terms",
+             "max_terms_per_qubit", "training_power_exponent", "holdout_linear_log_rmse",
+             "holdout_power_log_rmse"],
+            lattice_rows,
+        )
+    write_csv(
         out / "model_comparison.csv", ["family", "superpolynomial", "parameters", *FIT_COLUMNS],
         ({"family": family["family"], **fit} for family in families for fit in family["fits"]),
     )
@@ -321,7 +372,7 @@ def analyze(root, out, *, min_comparison_sizes=MIN_COMPARISON_SIZES, min_improve
 
 
 def add_fit_options(parser):
-    parser.add_argument("--report-dir", type=Path, default=Path("results"))
+    parser.add_argument("--report-dir", type=Path)
     parser.add_argument("--min-comparison-sizes", type=int, default=MIN_COMPARISON_SIZES)
     parser.add_argument("--min-improvement", type=float, default=0.10)
 
@@ -332,15 +383,27 @@ def analyze_from_args(args):
     if not 0 < args.min_improvement < 1:
         raise ValueError("Minimum improvement must be between zero and one.")
     return analyze(
-        args.metadata_dir, args.report_dir,
+        metadata_directory(args), report_directory(args), dataset=args.dataset,
         min_comparison_sizes=args.min_comparison_sizes,
         min_improvement=args.min_improvement,
     )
 
 
+def report_directory(args):
+    if args.report_dir is not None:
+        return args.report_dir
+    if args.dataset == "condensedmatter":
+        return Path("condensedmatter_results")
+    if args.dataset is None:
+        manifest = metadata_directory(args) / MANIFEST
+        if manifest.is_file() and json.loads(manifest.read_text(encoding="utf-8"))["root_url"] == DATASET_URLS["condensedmatter"]:
+            return Path("condensedmatter_results")
+    return Path("results")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--metadata-dir", type=Path, default=Path("metadata"))
+    add_dataset_options(parser)
     add_fit_options(parser)
     try:
         analyze_from_args(parser.parse_args())

@@ -1,10 +1,10 @@
-"""Download HamLib chemistry metadata and generate scaling reports."""
+"""Download HamLib metadata and generate scaling reports."""
 
 import argparse
 import csv
 import sys
 
-from fit_scaling import add_fit_options, analyze_from_args
+from fit_scaling import add_fit_options, analyze_from_args, report_directory
 from render_report import render
 from scrape_metadata import add_scrape_options, scrape_from_args
 
@@ -27,7 +27,7 @@ def main():
             )
             return 1
         analyze_from_args(args)
-        render(args.report_dir)
+        render(report_directory(args))
     except (OSError, ValueError, csv.Error) as exc:
         parser.exit(1, f"{exc}\n")
     return 0

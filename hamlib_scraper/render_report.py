@@ -34,6 +34,14 @@ def number(value):
     return "—" if value is None else f"{value:.3g}"
 
 
+def title(analysis):
+    label = {"chemistry": " chemistry", "condensedmatter": " condensed matter"}
+    dataset = analysis.get("dataset")
+    if dataset is None and (analysis.get("source_url") or "").endswith("/chemistry/"):
+        dataset = "chemistry"
+    return f"HamLib{label.get(dataset, '')} term-count scaling"
+
+
 def overview(analysis):
     families = analysis["families"]
     counts = Counter(family["status"] for family in families)
@@ -56,11 +64,11 @@ def overview(analysis):
 
 def write_markdown(analysis, path):
     paragraphs, _ = overview(analysis)
-    lines = ["# HamLib chemistry term-count scaling", ""]
+    lines = [f"# {title(analysis)}", ""]
     for paragraph in paragraphs:
         lines.extend([paragraph, ""])
     if analysis["source_url"]:
-        lines.extend([f"[HamLib chemistry metadata]({analysis['source_url']})", ""])
+        lines.extend([f"[HamLib metadata source]({analysis['source_url']})", ""])
     lines.extend([
         "| Family | Hamiltonians | Qubit sizes | Fitted function | Log R² | CV log RMSE | Largest-size log error | Status |",
         "|---|---:|---:|---|---:|---:|---:|---|",
@@ -79,10 +87,57 @@ def write_markdown(analysis, path):
         "Cross-validation holds out one size at a time. Largest-size error is the absolute "
         "log prediction error when training on smaller sizes only.",
         "",
-        "The vibrational directory, when present, pools molecules, encodings, and basis truncations.",
-        "",
+        "`size_summary.csv` includes sample maxima and log10(M / 4^n), "
+        "the log fraction of the Pauli basis occupied at the sample maximum. Zero maxima have no finite log fraction.",
     ])
+    if any(family["family"] == "vibrational" for family in analysis["families"]):
+        lines.extend(["", "The vibrational directory pools molecules, operators, encodings, and basis truncations."])
+    if analysis.get("dataset") == "condensedmatter":
+        lines.extend(lattice_report(analysis["families"]))
+    lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def lattice_report(families):
+    lines = [
+        "", "## Lattice benchmark suitability", "",
+        "Series fix the lattice, boundary, transverse width for ribbons, coupling, encoding, and cutoff. "
+        "With at least six positive sizes, the largest three are held out together. "
+        "`lattice_series.csv` compares predictions from a fixed linear law and a fitted power law. "
+        "Related coupling and encoding variants can give identical term counts.",
+        "",
+        "| Model | Series | Held-out series | Unclassified rows | Max M | Max M/n | Median linear log RMSE | Structural cap | Violations |",
+        "|---|---:|---:|---:|---:|---:|---:|---|---:|",
+    ]
+    for family in families:
+        s = family["lattice_summary"]
+        lines.append(
+            f"| {family['family']} | {s['series']} | {s['holdout_series']} | {s['unclassified_rows']} | "
+            f"{s['max_terms'] if s['max_terms'] is not None else '—'} | {number(s['max_terms_per_qubit'])} | "
+            f"{number(s['median_linear_log_rmse'])} | {s['bound'] or '—'} | "
+            f"{s['bound_violations'] if s['bound_violations'] is not None else '—'} |"
+        )
+    fermi = next((family["lattice_summary"] for family in families
+                  if "encoding_triplets" in family["lattice_summary"]), None)
+    if fermi and fermi["encoding_triplets"]:
+        lines.extend([
+            "",
+            f"Fermi–Hubbard has {fermi['identical_encoding_triplets']:,} complete encoding "
+            f"triplets with equal counts across {fermi['encoding_triplets']:,} matched keys.",
+        ])
+    lines.extend([
+        "",
+        "The spin and Fermi–Hubbard caps use at most six neighbors, with one qubit per spin "
+        "and two qubits per Fermi–Hubbard site. The listed Fermi–Hubbard cap assumes full "
+        "Jordan–Wigner, Bravyi–Kitaev, or parity encoding.",
+        "",
+        "Bose–Hubbard has a linear structural bound at fixed cutoff and encoding on bounded-degree "
+        "lattices. Its prefactor depends on the local Pauli expansion.",
+        "",
+        "These results describe reported output term counts. Runtime benchmarking requires the "
+        "algorithm's input representation and separate measurements.",
+    ])
+    return lines
 
 
 def save(pdf, fig):
@@ -94,7 +149,7 @@ def coverage_page(pdf, analysis):
     notes, counts = overview(analysis)
     fig, ax = plt.subplots(figsize=(11.7, 8.3))
     fig.subplots_adjust(top=0.46, left=0.34, right=0.93, bottom=0.12)
-    fig.suptitle("HamLib chemistry term-count scaling", fontsize=21, y=0.95)
+    fig.suptitle(title(analysis), fontsize=21, y=0.95)
     prose = "\n\n".join(textwrap.fill(note, 100) for note in notes)
     fig.text(0.08, 0.87, prose, va="top", fontsize=11)
     keys = [status for status in reversed(STATUS) if counts[status]]
