@@ -167,10 +167,20 @@ def coverage_page(pdf, analysis):
     fig.suptitle(title(analysis), fontsize=21, y=0.95)
     prose = "\n\n".join(textwrap.fill(note, 100) for note in notes)
     fig.text(0.08, 0.87, prose, va="top", fontsize=11)
-    keys = [status for status in reversed(STATUS) if counts[status]]
-    bars = ax.barh([STATUS[key] for key in keys], [counts[key] for key in keys], color=OBSERVED)
+    categories = [
+        (STATUS["no_superpolynomial_signal"], counts["no_superpolynomial_signal"]),
+        ("Too few positive-term qubit sizes",
+         len(analysis["families"]) - sum(counts[status] for status in SCREENED)),
+    ]
+    categories.extend(
+        (STATUS[status], counts[status])
+        for status in ("superpolynomial_candidate", "inconclusive") if counts[status]
+    )
+    labels, values = zip(*categories)
+    bars = ax.barh(labels, values, color=OBSERVED)
+    ax.invert_yaxis()
     ax.bar_label(bars, padding=4)
-    ax.set_xlim(0, max(counts.values()) * 1.18)
+    ax.set_xlim(0, max(1, max(values)) * 1.18)
     ax.set_xlabel("Number of families")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     save(pdf, fig)
