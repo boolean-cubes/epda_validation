@@ -1,7 +1,8 @@
-from pauli_decomposition import PauliTerm, SparsePauliOracle, pauli_decompose, compare_decompositions
-from qiskit.quantum_info import SparsePauliOp
+from pauli_decomposition import PauliTerm, SparsePauliOracle, Label, pauli_decompose, compare_decompositions
+from qiskit.quantum_info import SparsePauliOp, PauliList
 from scipy.sparse.linalg import eigsh
 
+import numpy as np
 import sys
 import h5py
 import re
@@ -14,7 +15,7 @@ def parse_ops_str(ops_str: str) -> tuple[int, int]:
         ops_str_arr = ops_str.split(" ")
         for elem in ops_str_arr:
             pauli_str = elem[0]
-            qubit_num = elem[1]
+            qubit_num = elem[1:]
             
             if pauli_str == 'X':
                 mask = 1 << int(qubit_num)
@@ -30,13 +31,30 @@ def parse_ops_str(ops_str: str) -> tuple[int, int]:
     else:
         return (0, 0)
 
-# TODO: Recover the pauli string decomposition from the recovered 
-#       binary simplectic form decomposition returned by the algorithm.
-#       This in turn will allow us to reconstruct the recovered decompositions
-#       matrix and get its minimum energy eigenvalue then its energy error by extension. 
-#       The energy lost by missing terms in a decomposition is an interesting area of research.
-# def bsf_to_psd(bsf_terms):
-    
+def bsf_to_psd(bsf_terms: dict[Label, complex], num_qubits: int) -> SparsePauliOp:
+    x_terms = []
+    z_terms = []
+    coeffs = []
+    for pauli_term in bsf_terms:
+        x_bit_str = format(pauli_term[0], f"0{num_qubits}b")
+        z_bit_str = format(pauli_term[1], f"0{num_qubits}b")
+
+        x_bit_arr = list(x_bit_str)
+        x_bit_arr = [int(x) for x in x_bit_arr]
+        x_terms.append(x_bit_arr)
+
+        z_bit_arr = list(z_bit_str)
+        z_bit_arr = [int(z) for z in z_bit_arr]
+        z_terms.append(z_bit_arr)
+
+        coeff = bsf_terms.get(pauli_term, 0j)
+        coeffs = np.append(coeffs, coeff)
+
+    x_terms = np.array(x_terms, dtype=int)
+    z_terms = np.array(z_terms, dtype=int)
+    coeffs = np.array(coeffs, dtype=complex)
+    paulis = PauliList.from_symplectic(z_terms, x_terms)
+    return SparsePauliOp(paulis, coeffs=coeffs)
 
 def hamlib_hamiltonian_to_spo(text: str, num_qubits: int):
     pauli_list = []
@@ -63,7 +81,6 @@ def hamlib_hamiltonian_to_spo(text: str, num_qubits: int):
         
     return SparsePauliOp.from_list(pauli_list)
 
-
 def hamlib_hamiltonian_to_bsf(text: str, num_qubits: int) -> list[PauliTerm]:
     pauli_list = []
     
@@ -81,7 +98,6 @@ def hamlib_hamiltonian_to_bsf(text: str, num_qubits: int) -> list[PauliTerm]:
         pauli_term_list.append(PauliTerm(x=x, z=z, alpha=coef))
         
     return pauli_term_list
-
 
 def main():
     filename = ""
@@ -118,12 +134,19 @@ def main():
             print(f"k={k}, queries={oracle.query_count}, success={residual_check_passed}") 
             comparison = compare_decompositions(oracle.alpha, recovered)
             print(comparison)
-            # This is the start of calculating energy error (DO NOT CHANGE)
-            if residual_check_passed and comparison["missing"] > 0:
+
+            if residual_check_passed and comparison["missing"] >= 0:
                 matrix = operator.to_matrix(sparse=True)
                 eigenvalues, eigenvectors = eigsh(matrix, k=k, which="SA")
                 ground_energy = eigenvalues[0]
-                print(ground_energy)
+
+                recovered_operator = bsf_to_psd(recovered, num_qubits)
+                recovered_matrix = recovered_operator.to_matrix(sparse=True)
+                eigenvalues, eigenvectors = eigsh(recovered_matrix, k=k, which="SA")
+                recovered_ground_energy = eigenvalues[0]
+
+                print(f"energy error: {abs(ground_energy - recovered_ground_energy)}")
+
             if residual_check_passed:
                 break
     
