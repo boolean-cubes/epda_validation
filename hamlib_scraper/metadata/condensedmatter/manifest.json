@@ -1,0 +1,34 @@
+{
+  "root_url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/",
+  "directories": [
+    ".",
+    "bosehubbard",
+    "fermihubbard",
+    "heisenberg",
+    "lattices",
+    "tfim"
+  ],
+  "files": [
+    {
+      "path": "bosehubbard/condensedmatter_bosehubbard.csv",
+      "url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/bosehubbard/condensedmatter_bosehubbard.csv",
+      "status": "downloaded"
+    },
+    {
+      "path": "fermihubbard/condensedmatter_fermihubbard.csv",
+      "url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/fermihubbard/condensedmatter_fermihubbard.csv",
+      "status": "downloaded"
+    },
+    {
+      "path": "heisenberg/condensedmatter_heisenberg.csv",
+      "url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/heisenberg/condensedmatter_heisenberg.csv",
+      "status": "downloaded"
+    },
+    {
+      "path": "tfim/condensedmatter_tfim.csv",
+      "url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/tfim/condensedmatter_tfim.csv",
+      "status": "downloaded"
+    }
+  ],
+  "errors": []
+}

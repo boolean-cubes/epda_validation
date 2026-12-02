@@ -1,4 +1,5 @@
 {
+  "dataset": "chemistry",
   "source_url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/chemistry/",
   "scrape_errors": [],
   "min_comparison_sizes": 6,
@@ -29,7 +30,10 @@
           "positive_count": 297,
           "q1": 145223.0,
           "median": 145327.0,
-          "q3": 160813.0
+          "q3": 160813.0,
+          "max_terms": 664825,
+          "max_terms_per_qubit": 12785.096153846154,
+          "max_log10_pauli_fraction": -25.48441220681303
         }
       ]
     },
@@ -58,7 +62,10 @@
           "positive_count": 48,
           "q1": 7151.0,
           "median": 7151.0,
-          "q3": 7151.0
+          "q3": 7151.0,
+          "max_terms": 7151,
+          "max_terms_per_qubit": 357.55,
+          "max_log10_pauli_fraction": -8.186833048518379
         }
       ]
     },
@@ -87,7 +94,10 @@
           "positive_count": 48,
           "q1": 5159.0,
           "median": 5159.0,
-          "q3": 5159.0
+          "q3": 5159.0,
+          "max_terms": 10831,
+          "max_terms_per_qubit": 541.55,
+          "max_log10_pauli_fraction": -8.006531270725008
         }
       ]
     },
@@ -116,7 +126,10 @@
           "positive_count": 48,
           "q1": 5023.0,
           "median": 5023.0,
-          "q3": 5023.0
+          "q3": 5023.0,
+          "max_terms": 5023,
+          "max_terms_per_qubit": 251.15,
+          "max_log10_pauli_fraction": -8.3402366483997
         }
       ]
     },
@@ -145,7 +158,10 @@
           "positive_count": 48,
           "q1": 3663.0,
           "median": 3663.0,
-          "q3": 3663.0
+          "q3": 3663.0,
+          "max_terms": 3663,
+          "max_terms_per_qubit": 183.15,
+          "max_log10_pauli_fraction": -8.477362907894703
         }
       ]
     },
@@ -174,7 +190,10 @@
           "positive_count": 48,
           "q1": 14905.0,
           "median": 14905.0,
-          "q3": 14905.0
+          "q3": 14905.0,
+          "max_terms": 14905,
+          "max_terms_per_qubit": 621.0416666666666,
+          "max_log10_pauli_fraction": -10.276107811502447
         }
       ]
     },
@@ -203,7 +222,10 @@
           "positive_count": 48,
           "q1": 12453.0,
           "median": 12453.0,
-          "q3": 12453.0
+          "q3": 12453.0,
+          "max_terms": 26625,
+          "max_terms_per_qubit": 1109.375,
+          "max_log10_pauli_fraction": -10.024150175424303
         }
       ]
     },
@@ -232,7 +254,10 @@
           "positive_count": 48,
           "q1": 12489.0,
           "median": 12501.0,
-          "q3": 12529.0
+          "q3": 12529.0,
+          "max_terms": 12569,
+          "max_terms_per_qubit": 523.7083333333334,
+          "max_log10_pauli_fraction": -10.350139065637634
         }
       ]
     },
@@ -261,7 +286,10 @@
           "positive_count": 48,
           "q1": 7481.0,
           "median": 7481.0,
-          "q3": 7481.0
+          "q3": 7481.0,
+          "max_terms": 7481,
+          "max_terms_per_qubit": 311.7083333333333,
+          "max_log10_pauli_fraction": -10.575480137127744
         }
       ]
     },
@@ -290,7 +318,10 @@
           "positive_count": 48,
           "q1": 27735.0,
           "median": 27735.0,
-          "q3": 27735.0
+          "q3": 27735.0,
+          "max_terms": 27735,
+          "max_terms_per_qubit": 990.5357142857143,
+          "max_log10_pauli_fraction": -12.414651586968091
         }
       ]
     },
@@ -319,7 +350,10 @@
           "positive_count": 48,
           "q1": 11007.0,
           "median": 11007.0,
-          "q3": 11007.0
+          "q3": 11007.0,
+          "max_terms": 22867,
+          "max_terms_per_qubit": 816.6785714285714,
+          "max_log10_pauli_fraction": -12.49847056541865
         }
       ]
     },
@@ -348,7 +382,10 @@
           "positive_count": 48,
           "q1": 17583.0,
           "median": 17583.0,
-          "q3": 17583.0
+          "q3": 17583.0,
+          "max_terms": 17583,
+          "max_terms_per_qubit": 627.9642857142857,
+          "max_log10_pauli_fraction": -12.612586781081665
         }
       ]
     },
@@ -377,7 +414,10 @@
           "positive_count": 48,
           "q1": 13959.0,
           "median": 13959.0,
-          "q3": 13959.0
+          "q3": 13959.0,
+          "max_terms": 13959,
+          "max_terms_per_qubit": 498.5357142857143,
+          "max_log10_pauli_fraction": -12.712825449930016
         }
       ]
     },
@@ -406,7 +446,10 @@
           "positive_count": 48,
           "q1": 47489.0,
           "median": 47489.0,
-          "q3": 47489.0
+          "q3": 47489.0,
+          "max_terms": 47489,
+          "max_terms_per_qubit": 1484.03125,
+          "max_log10_pauli_fraction": -14.589326697976043
         }
       ]
     },
@@ -435,7 +478,10 @@
           "positive_count": 48,
           "q1": 40633.0,
           "median": 40633.0,
-          "q3": 42533.0
+          "q3": 42533.0,
+          "max_terms": 84949,
+          "max_terms_per_qubit": 2654.65625,
+          "max_log10_pauli_fraction": -14.336761451673937
         }
       ]
     },
@@ -464,7 +510,10 @@
           "positive_count": 48,
           "q1": 37437.0,
           "median": 37473.0,
-          "q3": 37489.0
+          "q3": 37489.0,
+          "max_terms": 37545,
+          "max_terms_per_qubit": 1173.28125,
+          "max_log10_pauli_fraction": -14.691367613830892
         }
       ]
     },
@@ -493,7 +542,10 @@
           "positive_count": 48,
           "q1": 23889.0,
           "median": 23889.0,
-          "q3": 23889.0
+          "q3": 23889.0,
+          "max_terms": 23889,
+          "max_terms_per_qubit": 746.53125,
+          "max_log10_pauli_fraction": -14.88772175204888
         }
       ]
     },
@@ -522,7 +574,10 @@
           "positive_count": 48,
           "q1": 76294.0,
           "median": 76299.0,
-          "q3": 76299.0
+          "q3": 76299.0,
+          "max_terms": 76303,
+          "max_terms_per_qubit": 2119.527777777778,
+          "max_log10_pauli_fraction": -16.79161807438869
         }
       ]
     },
@@ -551,7 +606,10 @@
           "positive_count": 48,
           "q1": 116575.0,
           "median": 116577.0,
-          "q3": 116586.0
+          "q3": 116586.0,
+          "max_terms": 116601,
+          "max_terms_per_qubit": 2915.025,
+          "max_log10_pauli_fraction": -19.01569737805897
         }
       ]
     },
@@ -580,7 +638,10 @@
           "positive_count": 48,
           "q1": 242686.0,
           "median": 242693.0,
-          "q3": 242703.0
+          "q3": 242703.0,
+          "max_terms": 242721,
+          "max_terms_per_qubit": 5056.6875,
+          "max_log10_pauli_fraction": -23.51377223102141
         }
       ]
     },
@@ -609,7 +670,10 @@
           "positive_count": 48,
           "q1": 450828.5,
           "median": 450855.0,
-          "q3": 450914.0
+          "q3": 450914.0,
+          "max_terms": 450969,
+          "max_terms_per_qubit": 8053.017857142857,
+          "max_log10_pauli_fraction": -28.061212825241064
         }
       ]
     },
@@ -638,7 +702,10 @@
           "positive_count": 48,
           "q1": 15.0,
           "median": 15.0,
-          "q3": 15.0
+          "q3": 15.0,
+          "max_terms": 15,
+          "max_terms_per_qubit": 3.75,
+          "max_log10_pauli_fraction": -1.2321487062561682
         }
       ]
     },
@@ -667,7 +734,10 @@
           "positive_count": 48,
           "q1": 770604.0,
           "median": 770754.0,
-          "q3": 770811.5
+          "q3": 770811.5,
+          "max_terms": 770889,
+          "max_terms_per_qubit": 12045.140625,
+          "max_log10_pauli_fraction": -32.644847596326386
         }
       ]
     },
@@ -696,7 +766,10 @@
           "positive_count": 48,
           "q1": 1236018.5,
           "median": 1236220.0,
-          "q3": 1236445.0
+          "q3": 1236445.0,
+          "max_terms": 1236833,
+          "max_terms_per_qubit": 17178.23611111111,
+          "max_log10_pauli_fraction": -37.25600831145277
         }
       ]
     },
@@ -725,7 +798,10 @@
           "positive_count": 3,
           "q1": 1886521.0,
           "median": 1886521.0,
-          "q3": 1886521.0
+          "q3": 1886521.0,
+          "max_terms": 1886521,
+          "max_terms_per_qubit": 23581.5125,
+          "max_log10_pauli_fraction": -41.889137662279964
         }
       ]
     },
@@ -754,7 +830,10 @@
           "positive_count": 48,
           "q1": 185.0,
           "median": 185.0,
-          "q3": 185.0
+          "q3": 185.0,
+          "max_terms": 185,
+          "max_terms_per_qubit": 23.125,
+          "max_log10_pauli_fraction": -2.5493082022206854
         }
       ]
     },
@@ -783,7 +862,10 @@
           "positive_count": 3,
           "q1": 4611805.0,
           "median": 4611805.0,
-          "q3": 4611805.0
+          "q3": 4611805.0,
+          "max_terms": 4611805,
+          "max_terms_per_qubit": 46118.05,
+          "max_log10_pauli_fraction": -53.5421281969694
         }
       ]
     },
@@ -812,7 +894,10 @@
           "positive_count": 3,
           "q1": 9560419.0,
           "median": 9560419.0,
-          "q3": 9560419.0
+          "q3": 9560419.0,
+          "max_terms": 9560419,
+          "max_terms_per_qubit": 79670.15833333334,
+          "max_log10_pauli_fraction": -65.2667220330417
         }
       ]
     },
@@ -841,7 +926,10 @@
           "positive_count": 48,
           "q1": 919.0,
           "median": 919.0,
-          "q3": 919.0
+          "q3": 919.0,
+          "max_terms": 919,
+          "max_terms_per_qubit": 76.58333333333333,
+          "max_log10_pauli_fraction": -4.2614043845494365
         }
       ]
     },
@@ -870,7 +958,10 @@
           "positive_count": 48,
           "q1": 2913.0,
           "median": 2913.0,
-          "q3": 2913.0
+          "q3": 2913.0,
+          "max_terms": 2913,
+          "max_terms_per_qubit": 182.0625,
+          "max_log10_pauli_fraction": -6.168619376619731
         }
       ]
     },
@@ -896,14 +987,14 @@
         "equation": "T(n) = 3911.29 x^(4.47759) exp(0.513771 (1/x - 1)), x = n / 20.6619",
         "reference_qubits": 20.661894642162427,
         "log_coefficients": [
-          8.271622347334008,
-          4.477587136113796,
-          0.5137707497446109
+          8.27162234733401,
+          4.4775871361137956,
+          0.5137707497446122
         ],
         "log_r2": 0.9948349463754288,
-        "log_rmse": 0.22254925383650198,
-        "cv_log_rmse": 0.2606830866260073,
-        "largest_holdout_log_error": 0.23483682891498425
+        "log_rmse": 0.2225492538365021,
+        "cv_log_rmse": 0.26068308662600653,
+        "largest_holdout_log_error": 0.23483682891498603
       },
       "fits": [
         {
@@ -928,11 +1019,11 @@
           "reference_qubits": 20.661894642162427,
           "log_coefficients": [
             8.473844406432049,
-            3.775758032240777
+            3.775758032240776
           ],
           "log_r2": 0.987340056852795,
-          "log_rmse": 0.3484212245687444,
-          "cv_log_rmse": 0.4186152578774588,
+          "log_rmse": 0.3484212245687445,
+          "cv_log_rmse": 0.4186152578774593,
           "largest_holdout_log_error": 0.2357493123069485
         },
         {
@@ -942,14 +1033,14 @@
           "equation": "T(n) = 3911.29 x^(4.47759) exp(0.513771 (1/x - 1)), x = n / 20.6619",
           "reference_qubits": 20.661894642162427,
           "log_coefficients": [
-            8.271622347334008,
-            4.477587136113796,
-            0.5137707497446109
+            8.27162234733401,
+            4.4775871361137956,
+            0.5137707497446122
           ],
           "log_r2": 0.9948349463754288,
-          "log_rmse": 0.22254925383650198,
-          "cv_log_rmse": 0.2606830866260073,
-          "largest_holdout_log_error": 0.23483682891498425
+          "log_rmse": 0.2225492538365021,
+          "cv_log_rmse": 0.26068308662600653,
+          "largest_holdout_log_error": 0.23483682891498603
         },
         {
           "model": "exponential",
@@ -959,12 +1050,12 @@
           "reference_qubits": 20.661894642162427,
           "log_coefficients": [
             7.469584870716693,
-            2.7855150681728102
+            2.78551506817281
           ],
-          "log_r2": 0.8950109628803397,
-          "log_rmse": 1.003369051977796,
-          "cv_log_rmse": 1.1801024084756773,
-          "largest_holdout_log_error": 2.335842762034522
+          "log_r2": 0.8950109628803395,
+          "log_rmse": 1.0033690519777962,
+          "cv_log_rmse": 1.180102408475678,
+          "largest_holdout_log_error": 2.3358427620345257
         },
         {
           "model": "stretched exponential",
@@ -974,11 +1065,11 @@
           "reference_qubits": 20.661894642162427,
           "log_coefficients": [
             7.878141348883811,
-            7.094840422216434
+            7.094840422216433
           ],
-          "log_r2": 0.9740416187536712,
-          "log_rmse": 0.4989161109846212,
-          "cv_log_rmse": 0.592507818976978,
+          "log_r2": 0.9740416187536711,
+          "log_rmse": 0.4989161109846213,
+          "cv_log_rmse": 0.5925078189769778,
           "largest_holdout_log_error": 1.2311429064721384
         },
         {
@@ -989,13 +1080,13 @@
           "reference_qubits": 20.661894642162427,
           "log_coefficients": [
             8.250754600616945,
-            3.815287063629551,
-            0.3359261620995664
+            3.8152870636295493,
+            0.3359261620995676
           ],
           "log_r2": 0.9939659813953626,
-          "log_rmse": 0.2405426258432242,
-          "cv_log_rmse": 0.2974858547586233,
-          "largest_holdout_log_error": 0.365681141408297
+          "log_rmse": 0.24054262584322467,
+          "cv_log_rmse": 0.2974858547586252,
+          "largest_holdout_log_error": 0.3656811414083041
         }
       ],
       "superpolynomial_comparison": {
@@ -1006,13 +1097,13 @@
         "reference_qubits": 20.661894642162427,
         "log_coefficients": [
           8.250754600616945,
-          3.815287063629551,
-          0.3359261620995664
+          3.8152870636295493,
+          0.3359261620995676
         ],
         "log_r2": 0.9939659813953626,
-        "log_rmse": 0.2405426258432242,
-        "cv_log_rmse": 0.2974858547586233,
-        "largest_holdout_log_error": 0.365681141408297
+        "log_rmse": 0.24054262584322467,
+        "cv_log_rmse": 0.2974858547586252,
+        "largest_holdout_log_error": 0.3656811414083041
       },
       "points": [
         {
@@ -1021,7 +1112,10 @@
           "positive_count": 12,
           "q1": 15.0,
           "median": 21.0,
-          "q3": 27.0
+          "q3": 27.0,
+          "max_terms": 27,
+          "max_terms_per_qubit": 6.75,
+          "max_log10_pauli_fraction": -0.9768762011528622
         },
         {
           "qubits": 6,
@@ -1029,7 +1123,10 @@
           "positive_count": 6,
           "q1": 62.0,
           "median": 62.0,
-          "q3": 62.0
+          "q3": 62.0,
+          "max_terms": 62,
+          "max_terms_per_qubit": 10.333333333333334,
+          "max_log10_pauli_fraction": -1.8199682584695203
         },
         {
           "qubits": 8,
@@ -1037,7 +1134,10 @@
           "positive_count": 24,
           "q1": 105.0,
           "median": 105.0,
-          "q3": 105.0
+          "q3": 105.0,
+          "max_terms": 185,
+          "max_terms_per_qubit": 23.125,
+          "max_log10_pauli_fraction": -2.5493082022206854
         },
         {
           "qubits": 10,
@@ -1045,7 +1145,10 @@
           "positive_count": 33,
           "q1": 156.0,
           "median": 276.0,
-          "q3": 276.0
+          "q3": 276.0,
+          "max_terms": 276,
+          "max_terms_per_qubit": 27.6,
+          "max_log10_pauli_fraction": -3.5796908312144065
         },
         {
           "qubits": 12,
@@ -1053,7 +1156,10 @@
           "positive_count": 27,
           "q1": 631.0,
           "median": 631.0,
-          "q3": 631.0
+          "q3": 631.0,
+          "max_terms": 631,
+          "max_terms_per_qubit": 52.583333333333336,
+          "max_log10_pauli_fraction": -4.424690536691414
         },
         {
           "qubits": 14,
@@ -1061,7 +1167,10 @@
           "positive_count": 27,
           "q1": 670.0,
           "median": 670.0,
-          "q3": 1086.0
+          "q3": 1086.0,
+          "max_terms": 1290,
+          "max_terms_per_qubit": 92.14285714285714,
+          "max_log10_pauli_fraction": -5.3182501682922245
         },
         {
           "qubits": 16,
@@ -1069,7 +1178,10 @@
           "positive_count": 24,
           "q1": 1177.0,
           "median": 1177.0,
-          "q3": 2065.0
+          "q3": 2065.0,
+          "max_terms": 2329,
+          "max_terms_per_qubit": 145.5625,
+          "max_log10_pauli_fraction": -6.2657903727127175
         },
         {
           "qubits": 18,
@@ -1077,7 +1189,10 @@
           "positive_count": 12,
           "q1": 1884.0,
           "median": 2802.0,
-          "q3": 3733.0
+          "q3": 3733.0,
+          "max_terms": 3772,
+          "max_terms_per_qubit": 209.55555555555554,
+          "max_log10_pauli_fraction": -7.260508159838032
         },
         {
           "qubits": 20,
@@ -1085,7 +1200,10 @@
           "positive_count": 18,
           "q1": 2951.0,
           "median": 3143.0,
-          "q3": 3663.0
+          "q3": 3663.0,
+          "max_terms": 5799,
+          "max_terms_per_qubit": 289.95,
+          "max_log10_pauli_fraction": -8.277846717811034
         },
         {
           "qubits": 22,
@@ -1093,7 +1211,10 @@
           "positive_count": 12,
           "q1": 4578.0,
           "median": 4578.0,
-          "q3": 4800.0
+          "q3": 4800.0,
+          "max_terms": 5466,
+          "max_terms_per_qubit": 248.45454545454547,
+          "max_log10_pauli_fraction": -9.507650181858532
         },
         {
           "qubits": 24,
@@ -1101,7 +1222,10 @@
           "positive_count": 12,
           "q1": 6509.0,
           "median": 7195.0,
-          "q3": 9082.0
+          "q3": 9082.0,
+          "max_terms": 12685,
+          "max_terms_per_qubit": 528.5416666666666,
+          "max_log10_pauli_fraction": -10.346149320313348
         },
         {
           "qubits": 26,
@@ -1109,7 +1233,10 @@
           "positive_count": 9,
           "q1": 8980.0,
           "median": 9388.0,
-          "q3": 11100.0
+          "q3": 11100.0,
+          "max_terms": 11100,
+          "max_terms_per_qubit": 426.9230769230769,
+          "max_log10_pauli_fraction": -11.608236795740364
         },
         {
           "qubits": 30,
@@ -1117,7 +1244,10 @@
           "positive_count": 3,
           "q1": 16542.0,
           "median": 16542.0,
-          "q3": 16542.0
+          "q3": 16542.0,
+          "max_terms": 16542,
+          "max_terms_per_qubit": 551.4,
+          "max_log10_pauli_fraction": -13.843211723349455
         },
         {
           "qubits": 36,
@@ -1125,7 +1255,10 @@
           "positive_count": 21,
           "q1": 40783.0,
           "median": 63499.0,
-          "q3": 63535.0
+          "q3": 63535.0,
+          "max_terms": 63535,
+          "max_terms_per_qubit": 1764.861111111111,
+          "max_log10_pauli_fraction": -16.87114665354862
         },
         {
           "qubits": 52,
@@ -1133,7 +1266,10 @@
           "positive_count": 21,
           "q1": 142839.0,
           "median": 145263.0,
-          "q3": 145295.0
+          "q3": 145295.0,
+          "max_terms": 145327,
+          "max_terms_per_qubit": 2794.75,
+          "max_log10_pauli_fraction": -26.144773240594468
         },
         {
           "qubits": 62,
@@ -1141,7 +1277,10 @@
           "positive_count": 3,
           "q1": 589258.0,
           "median": 589258.0,
-          "q3": 589258.0
+          "q3": 589258.0,
+          "max_terms": 589258,
+          "max_terms_per_qubit": 9504.161290322581,
+          "max_log10_pauli_fraction": -31.55741397494338
         },
         {
           "qubits": 68,
@@ -1149,7 +1288,10 @@
           "positive_count": 3,
           "q1": 436555.0,
           "median": 436555.0,
-          "q3": 436555.0
+          "q3": 436555.0,
+          "max_terms": 436555,
+          "max_terms_per_qubit": 6419.926470588235,
+          "max_log10_pauli_fraction": -35.30004044360745
         },
         {
           "qubits": 78,
@@ -1157,7 +1299,10 @@
           "positive_count": 3,
           "q1": 871070.0,
           "median": 871070.0,
-          "q3": 871070.0
+          "q3": 871070.0,
+          "max_terms": 871070,
+          "max_terms_per_qubit": 11167.564102564103,
+          "max_log10_pauli_fraction": -41.02062626686021
         }
       ]
     },
@@ -1188,7 +1333,7 @@
         ],
         "log_r2": 0.9661675206428049,
         "log_rmse": 0.28950885964963513,
-        "cv_log_rmse": 0.31587756346023255,
+        "cv_log_rmse": 0.3158775634602325,
         "largest_holdout_log_error": 0.024781709344296132
       },
       "fits": [
@@ -1218,7 +1363,7 @@
           ],
           "log_r2": 0.9661675206428049,
           "log_rmse": 0.28950885964963513,
-          "cv_log_rmse": 0.31587756346023255,
+          "cv_log_rmse": 0.3158775634602325,
           "largest_holdout_log_error": 0.024781709344296132
         },
         {
@@ -1228,14 +1373,14 @@
           "equation": "T(n) = 252901 x^(3.42492) exp(0.140284 (1/x - 1)), x = n / 50.3009",
           "reference_qubits": 50.300874304788955,
           "log_coefficients": [
-            12.440752965226704,
-            3.4249167965825102,
-            0.14028352870908467
+            12.4407529652267,
+            3.424916796582507,
+            0.14028352870908053
           ],
           "log_r2": 0.966220421274582,
-          "log_rmse": 0.2892824323630772,
-          "cv_log_rmse": 0.3303760194531643,
-          "largest_holdout_log_error": 0.008558841951751717
+          "log_rmse": 0.2892824323630776,
+          "cv_log_rmse": 0.33037601945316414,
+          "largest_holdout_log_error": 0.008558841951753493
         },
         {
           "model": "exponential",
@@ -1245,11 +1390,11 @@
           "reference_qubits": 50.300874304788955,
           "log_coefficients": [
             12.12151285923558,
-            2.788838327434082
+            2.7888383274340818
           ],
-          "log_r2": 0.9354338034607258,
-          "log_rmse": 0.3999424915464999,
-          "cv_log_rmse": 0.4654367369348905,
+          "log_r2": 0.9354338034607259,
+          "log_rmse": 0.3999424915464997,
+          "cv_log_rmse": 0.4654367369348919,
           "largest_holdout_log_error": 1.0115932001755112
         },
         {
@@ -1260,11 +1405,11 @@
           "reference_qubits": 50.300874304788955,
           "log_coefficients": [
             12.278860751008855,
-            6.192876036496967
+            6.192876036496966
           ],
           "log_r2": 0.9584420051950439,
-          "log_rmse": 0.32086491976062337,
-          "cv_log_rmse": 0.35480431357696973,
+          "log_rmse": 0.3208649197606234,
+          "cv_log_rmse": 0.35480431357696934,
           "largest_holdout_log_error": 0.45153037793297024
         },
         {
@@ -1274,12 +1419,12 @@
           "equation": "T(n) = 256319 exp(3.2858 ln(x) +0.0080939 ln(x)^2), x = n / 50.3009",
           "reference_qubits": 50.300874304788955,
           "log_coefficients": [
-            12.454178238313542,
-            3.285796477579695,
-            0.008093900838303192
+            12.45417823831354,
+            3.285796477579697,
+            0.008093900838300057
           ],
           "log_r2": 0.9661682391398128,
-          "log_rmse": 0.2895057854978476,
+          "log_rmse": 0.28950578549784756,
           "cv_log_rmse": null,
           "largest_holdout_log_error": null
         }
@@ -1292,11 +1437,11 @@
         "reference_qubits": 50.300874304788955,
         "log_coefficients": [
           12.278860751008855,
-          6.192876036496967
+          6.192876036496966
         ],
         "log_r2": 0.9584420051950439,
-        "log_rmse": 0.32086491976062337,
-        "cv_log_rmse": 0.35480431357696973,
+        "log_rmse": 0.3208649197606234,
+        "cv_log_rmse": 0.35480431357696934,
         "largest_holdout_log_error": 0.45153037793297024
       },
       "points": [
@@ -1306,7 +1451,10 @@
           "positive_count": 3,
           "q1": 31372.0,
           "median": 31372.0,
-          "q3": 31372.0
+          "q3": 31372.0,
+          "max_terms": 31372,
+          "max_terms_per_qubit": 1206.6153846153845,
+          "max_log10_pauli_fraction": -11.15701756818897
         },
         {
           "qubits": 28,
@@ -1314,7 +1462,10 @@
           "positive_count": 3,
           "q1": 39511.0,
           "median": 39511.0,
-          "q3": 39511.0
+          "q3": 39511.0,
+          "max_terms": 39511,
+          "max_terms_per_qubit": 1411.107142857143,
+          "max_log10_pauli_fraction": -12.260961735626381
         },
         {
           "qubits": 30,
@@ -1322,7 +1473,10 @@
           "positive_count": 9,
           "q1": 31642.0,
           "median": 56832.0,
-          "q3": 59510.0
+          "q3": 59510.0,
+          "max_terms": 59510,
+          "max_terms_per_qubit": 1983.6666666666667,
+          "max_log10_pauli_fraction": -13.287209789574078
         },
         {
           "qubits": 32,
@@ -1330,7 +1484,10 @@
           "positive_count": 9,
           "q1": 44873.0,
           "median": 66895.0,
-          "q3": 70161.0
+          "q3": 70161.0,
+          "max_terms": 70161,
+          "max_terms_per_qubit": 2192.53125,
+          "max_log10_pauli_fraction": -14.419823952122746
         },
         {
           "qubits": 34,
@@ -1338,7 +1495,10 @@
           "positive_count": 15,
           "q1": 57028.0,
           "median": 57936.0,
-          "q3": 85724.0
+          "q3": 85724.0,
+          "max_terms": 99952,
+          "max_terms_per_qubit": 2939.764705882353,
+          "max_log10_pauli_fraction": -15.470248216548775
         },
         {
           "qubits": 36,
@@ -1346,7 +1506,10 @@
           "positive_count": 18,
           "q1": 53319.0,
           "median": 85567.0,
-          "q3": 120413.0
+          "q3": 120413.0,
+          "max_terms": 127583,
+          "max_terms_per_qubit": 3543.972222222222,
+          "max_log10_pauli_fraction": -16.56836687782629
         },
         {
           "qubits": 38,
@@ -1354,7 +1517,10 @@
           "positive_count": 21,
           "q1": 63426.0,
           "median": 78530.0,
-          "q3": 134422.0
+          "q3": 134422.0,
+          "max_terms": 144370,
+          "max_terms_per_qubit": 3799.2105263157896,
+          "max_log10_pauli_fraction": -17.71880271398834
         },
         {
           "qubits": 40,
@@ -1362,7 +1528,10 @@
           "positive_count": 21,
           "q1": 77189.0,
           "median": 99765.0,
-          "q3": 111271.0
+          "q3": 111271.0,
+          "max_terms": 159729,
+          "max_terms_per_qubit": 3993.225,
+          "max_log10_pauli_fraction": -18.879015880395233
         },
         {
           "qubits": 42,
@@ -1370,7 +1539,10 @@
           "positive_count": 9,
           "q1": 77456.0,
           "median": 91026.0,
-          "q3": 117652.0
+          "q3": 117652.0,
+          "max_terms": 117652,
+          "max_terms_per_qubit": 2801.2380952380954,
+          "max_log10_pauli_fraction": -20.21592032150351
         },
         {
           "qubits": 44,
@@ -1378,7 +1550,10 @@
           "positive_count": 9,
           "q1": 141793.0,
           "median": 156759.0,
-          "q3": 252015.0
+          "q3": 252015.0,
+          "max_terms": 252015,
+          "max_terms_per_qubit": 5727.613636363636,
+          "max_log10_pauli_fraction": -21.089213227556126
         },
         {
           "qubits": 46,
@@ -1386,7 +1561,10 @@
           "positive_count": 3,
           "q1": 292738.0,
           "median": 292738.0,
-          "q3": 292738.0
+          "q3": 292738.0,
+          "max_terms": 292738,
+          "max_terms_per_qubit": 6363.869565217391,
+          "max_log10_pauli_fraction": -22.228280499700872
         },
         {
           "qubits": 70,
@@ -1394,7 +1572,10 @@
           "positive_count": 9,
           "q1": 1303842.0,
           "median": 1817130.0,
-          "q3": 1836204.0
+          "q3": 1836204.0,
+          "max_terms": 1836204,
+          "max_terms_per_qubit": 26231.485714285714,
+          "max_log10_pauli_fraction": -35.880278463830344
         },
         {
           "qubits": 80,
@@ -1402,7 +1583,10 @@
           "positive_count": 3,
           "q1": 942757.0,
           "median": 942757.0,
-          "q3": 942757.0
+          "q3": 942757.0,
+          "max_terms": 942757,
+          "max_terms_per_qubit": 11784.4625,
+          "max_log10_pauli_fraction": -42.19039954049735
         },
         {
           "qubits": 84,
@@ -1410,7 +1594,10 @@
           "positive_count": 3,
           "q1": 1132325.0,
           "median": 1132325.0,
-          "q3": 1132325.0
+          "q3": 1132325.0,
+          "max_terms": 1132325,
+          "max_terms_per_qubit": 13480.059523809523,
+          "max_log10_pauli_fraction": -44.51906817557216
         },
         {
           "qubits": 86,
@@ -1418,7 +1605,10 @@
           "positive_count": 3,
           "q1": 1256838.0,
           "median": 1256838.0,
-          "q3": 1256838.0
+          "q3": 1256838.0,
+          "max_terms": 1256838,
+          "max_terms_per_qubit": 14614.39534883721,
+          "max_log10_pauli_fraction": -45.6778799512524
         },
         {
           "qubits": 88,
@@ -1426,7 +1616,10 @@
           "positive_count": 21,
           "q1": 1536709.0,
           "median": 1840115.0,
-          "q3": 2290367.0
+          "q3": 2290367.0,
+          "max_terms": 4394037,
+          "max_terms_per_qubit": 49932.23863636364,
+          "max_log10_pauli_fraction": -46.33841552728299
         },
         {
           "qubits": 90,
@@ -1434,7 +1627,10 @@
           "positive_count": 3,
           "q1": 1506344.0,
           "median": 1506344.0,
-          "q3": 1506344.0
+          "q3": 1506344.0,
+          "max_terms": 1506344,
+          "max_terms_per_qubit": 16737.155555555557,
+          "max_log10_pauli_fraction": -48.00747505758439
         },
         {
           "qubits": 120,
@@ -1442,7 +1638,10 @@
           "positive_count": 3,
           "q1": 4559059.0,
           "median": 4559059.0,
-          "q3": 4559059.0
+          "q3": 4559059.0,
+          "max_terms": 4559059,
+          "max_terms_per_qubit": 37992.15833333333,
+          "max_log10_pauli_fraction": -65.58832374679629
         }
       ]
     },
@@ -1469,12 +1668,12 @@
         "reference_qubits": 38.88778755680065,
         "log_coefficients": [
           5.812405218283582,
-          1.4889548972909261
+          1.4889548972909263
         ],
-        "log_r2": 0.19622866118062632,
-        "log_rmse": 3.3699444756588095,
-        "cv_log_rmse": 3.469749363175088,
-        "largest_holdout_log_error": 9.01010918822905
+        "log_r2": 0.1962286611806262,
+        "log_rmse": 3.36994447565881,
+        "cv_log_rmse": 3.4697493631750884,
+        "largest_holdout_log_error": 9.010109188229052
       },
       "fits": [
         {
@@ -1499,12 +1698,12 @@
           "reference_qubits": 38.88778755680065,
           "log_coefficients": [
             5.812405218283582,
-            1.4889548972909261
+            1.4889548972909263
           ],
-          "log_r2": 0.19622866118062632,
-          "log_rmse": 3.3699444756588095,
-          "cv_log_rmse": 3.469749363175088,
-          "largest_holdout_log_error": 9.01010918822905
+          "log_r2": 0.1962286611806262,
+          "log_rmse": 3.36994447565881,
+          "cv_log_rmse": 3.4697493631750884,
+          "largest_holdout_log_error": 9.010109188229052
         },
         {
           "model": "power law with finite-size correction",
@@ -1513,14 +1712,14 @@
           "equation": "T(n) = 318.48 x^(1.5978) exp(0.0499211 (1/x - 1)), x = n / 38.8878",
           "reference_qubits": 38.88778755680065,
           "log_coefficients": [
-            5.763559903973824,
-            1.5977959116945932,
-            0.0499210885324568
+            5.7635599039738254,
+            1.5977959116945946,
+            0.049921088532456484
           ],
           "log_r2": 0.19685710667124356,
           "log_rmse": 3.368626787134895,
-          "cv_log_rmse": 3.4984890364645507,
-          "largest_holdout_log_error": 9.12371973661532
+          "cv_log_rmse": 3.49848903646455,
+          "largest_holdout_log_error": 9.123719736615314
         },
         {
           "model": "exponential",
@@ -1530,12 +1729,12 @@
           "reference_qubits": 38.88778755680065,
           "log_coefficients": [
             5.2057567204832065,
-            0.8624075266888812
+            0.8624075266888814
           ],
-          "log_r2": 0.15955774292447844,
+          "log_r2": 0.15955774292447855,
           "log_rmse": 3.44596155258025,
-          "cv_log_rmse": 3.5973955917823335,
-          "largest_holdout_log_error": 7.846894287247464
+          "cv_log_rmse": 3.597395591782334,
+          "largest_holdout_log_error": 7.846894287247467
         },
         {
           "model": "stretched exponential",
@@ -1544,10 +1743,10 @@
           "equation": "T(n) = 220.714 exp(2.66486 (sqrt(x) - 1)), x = n / 38.8878",
           "reference_qubits": 38.88778755680065,
           "log_coefficients": [
-            5.396866286662305,
-            2.6648618899447536
+            5.396866286662304,
+            2.664861889944754
           ],
-          "log_r2": 0.18458866724177259,
+          "log_r2": 0.1845886672417727,
           "log_rmse": 3.3942580677117062,
           "cv_log_rmse": 3.5227492830196017,
           "largest_holdout_log_error": 8.174357993565849
@@ -1559,12 +1758,12 @@
           "equation": "T(n) = 311.188 exp(1.51286 ln(x) +0.0575796 ln(x)^2), x = n / 38.8878",
           "reference_qubits": 38.88778755680065,
           "log_coefficients": [
-            5.7403971418584705,
-            1.5128617587441793,
-            0.057579631225848305
+            5.740397141858469,
+            1.5128617587441804,
+            0.05757963122584885
           ],
-          "log_r2": 0.19682908002487498,
-          "log_rmse": 3.368685562782952,
+          "log_r2": 0.1968290800248751,
+          "log_rmse": 3.3686855627829515,
           "cv_log_rmse": null,
           "largest_holdout_log_error": null
         }
@@ -1576,10 +1775,10 @@
         "equation": "T(n) = 220.714 exp(2.66486 (sqrt(x) - 1)), x = n / 38.8878",
         "reference_qubits": 38.88778755680065,
         "log_coefficients": [
-          5.396866286662305,
-          2.6648618899447536
+          5.396866286662304,
+          2.664861889944754
         ],
-        "log_r2": 0.18458866724177259,
+        "log_r2": 0.1845886672417727,
         "log_rmse": 3.3942580677117062,
         "cv_log_rmse": 3.5227492830196017,
         "largest_holdout_log_error": 8.174357993565849
@@ -1591,7 +1790,10 @@
           "positive_count": 38,
           "q1": 4.0,
           "median": 4.0,
-          "q3": 10.0
+          "q3": 10.0,
+          "max_terms": 10,
+          "max_terms_per_qubit": 5.0,
+          "max_log10_pauli_fraction": -0.2041199826559248
         },
         {
           "qubits": 3,
@@ -1599,7 +1801,10 @@
           "positive_count": 52,
           "q1": 12.0,
           "median": 12.0,
-          "q3": 12.0
+          "q3": 12.0,
+          "max_terms": 35,
+          "max_terms_per_qubit": 11.666666666666666,
+          "max_log10_pauli_fraction": -0.2621119296336114
         },
         {
           "qubits": 4,
@@ -1607,7 +1812,10 @@
           "positive_count": 99,
           "q1": 6.0,
           "median": 32.0,
-          "q3": 32.0
+          "q3": 32.0,
+          "max_terms": 99,
+          "max_terms_per_qubit": 24.75,
+          "max_log10_pauli_fraction": -0.4126047707142997
         },
         {
           "qubits": 5,
@@ -1615,7 +1823,10 @@
           "positive_count": 36,
           "q1": 16.0,
           "median": 80.0,
-          "q3": 256.0
+          "q3": 256.0,
+          "max_terms": 256,
+          "max_terms_per_qubit": 51.2,
+          "max_log10_pauli_fraction": -0.6020599913279625
         },
         {
           "qubits": 6,
@@ -1623,7 +1834,10 @@
           "positive_count": 97,
           "q1": 12.0,
           "median": 12.0,
-          "q3": 24.0
+          "q3": 24.0,
+          "max_terms": 476,
+          "max_terms_per_qubit": 79.33333333333333,
+          "max_log10_pauli_fraction": -0.9347529952472811
         },
         {
           "qubits": 7,
@@ -1631,7 +1845,10 @@
           "positive_count": 38,
           "q1": 6.0,
           "median": 44.0,
-          "q3": 565.0
+          "q3": 565.0,
+          "max_terms": 565,
+          "max_terms_per_qubit": 80.71428571428571,
+          "max_log10_pauli_fraction": -1.462371491476298
         },
         {
           "qubits": 8,
@@ -1639,7 +1856,10 @@
           "positive_count": 112,
           "q1": 14.0,
           "median": 30.0,
-          "q3": 37.25
+          "q3": 37.25,
+          "max_terms": 3311,
+          "max_terms_per_qubit": 413.875,
+          "max_log10_pauli_fraction": -1.2965207498716307
         },
         {
           "qubits": 9,
@@ -1647,7 +1867,10 @@
           "positive_count": 65,
           "q1": 12.0,
           "median": 36.0,
-          "q3": 2802.0
+          "q3": 2802.0,
+          "max_terms": 8458,
+          "max_terms_per_qubit": 939.7777777777778,
+          "max_log10_pauli_fraction": -1.4912722411407802
         },
         {
           "qubits": 10,
@@ -1655,7 +1878,10 @@
           "positive_count": 52,
           "q1": 8.0,
           "median": 12.0,
-          "q3": 1232.0
+          "q3": 1232.0,
+          "max_terms": 6988,
+          "max_terms_per_qubit": 698.8,
+          "max_log10_pauli_fraction": -2.176247016968731
         },
         {
           "qubits": 11,
@@ -1663,7 +1889,10 @@
           "positive_count": 26,
           "q1": 24.0,
           "median": 76.0,
-          "q3": 76.0
+          "q3": 76.0,
+          "max_terms": 53311,
+          "max_terms_per_qubit": 4846.454545454545,
+          "max_log10_pauli_fraction": -1.8958430755733628
         },
         {
           "qubits": 12,
@@ -1671,7 +1900,10 @@
           "positive_count": 165,
           "q1": 18.0,
           "median": 32.0,
-          "q3": 1789.0
+          "q3": 1789.0,
+          "max_terms": 132951,
+          "max_terms_per_qubit": 11079.25,
+          "max_log10_pauli_fraction": -2.1010282876801583
         },
         {
           "qubits": 13,
@@ -1679,7 +1911,10 @@
           "positive_count": 18,
           "q1": 8.0,
           "median": 16.0,
-          "q3": 2080.0
+          "q3": 2080.0,
+          "max_terms": 6072,
+          "max_terms_per_qubit": 467.0769230769231,
+          "max_log10_pauli_fraction": -4.043448124376087
         },
         {
           "qubits": 14,
@@ -1687,7 +1922,10 @@
           "positive_count": 30,
           "q1": 24.0,
           "median": 36.0,
-          "q3": 10435.0
+          "q3": 10435.0,
+          "max_terms": 17338,
+          "max_terms_per_qubit": 1238.4285714285713,
+          "max_log10_pauli_fraction": -4.189840879976039
         },
         {
           "qubits": 15,
@@ -1695,7 +1933,10 @@
           "positive_count": 24,
           "q1": 24.0,
           "median": 24.0,
-          "q3": 39.0
+          "q3": 39.0,
+          "max_terms": 6965,
+          "max_terms_per_qubit": 464.3333333333333,
+          "max_log10_pauli_fraction": -5.187978749159454
         },
         {
           "qubits": 16,
@@ -1703,7 +1944,10 @@
           "positive_count": 98,
           "q1": 14.0,
           "median": 30.0,
-          "q3": 110.75
+          "q3": 110.75,
+          "max_terms": 100924,
+          "max_terms_per_qubit": 6307.75,
+          "max_log10_pauli_fraction": -4.628965406327132
         },
         {
           "qubits": 17,
@@ -1711,7 +1955,10 @@
           "positive_count": 2,
           "q1": 24.0,
           "median": 24.0,
-          "q3": 24.0
+          "q3": 24.0,
+          "max_terms": 24,
+          "max_terms_per_qubit": 1.411764705882353,
+          "max_log10_pauli_fraction": -8.854808610863754
         },
         {
           "qubits": 18,
@@ -1719,7 +1966,10 @@
           "positive_count": 52,
           "q1": 24.0,
           "median": 52.0,
-          "q3": 33376.0
+          "q3": 33376.0,
+          "max_terms": 88344,
+          "max_terms_per_qubit": 4908.0,
+          "max_log10_pauli_fraction": -5.890902784745051
         },
         {
           "qubits": 19,
@@ -1727,7 +1977,10 @@
           "positive_count": 18,
           "q1": 24.0,
           "median": 44.0,
-          "q3": 39443.0
+          "q3": 39443.0,
+          "max_terms": 121579,
+          "max_terms_per_qubit": 6398.894736842105,
+          "max_log10_pauli_fraction": -6.354281268285742
         },
         {
           "qubits": 20,
@@ -1735,7 +1988,10 @@
           "positive_count": 44,
           "q1": 34.0,
           "median": 64.0,
-          "q3": 100.0
+          "q3": 100.0,
+          "max_terms": 304631,
+          "max_terms_per_qubit": 15231.55,
+          "max_log10_pauli_fraction": -6.5574257304354715
         },
         {
           "qubits": 21,
@@ -1743,7 +1999,10 @@
           "positive_count": 12,
           "q1": 44.0,
           "median": 17724.0,
-          "q3": 126488.0
+          "q3": 126488.0,
+          "max_terms": 126488,
+          "max_terms_per_qubit": 6023.238095238095,
+          "max_log10_pauli_fraction": -7.541210492225065
         },
         {
           "qubits": 22,
@@ -1751,7 +2010,10 @@
           "positive_count": 12,
           "q1": 12.0,
           "median": 44.0,
-          "q3": 208250.0
+          "q3": 208250.0,
+          "max_terms": 250842,
+          "max_terms_per_qubit": 11401.90909090909,
+          "max_log10_pauli_fraction": -7.845919554404554
         },
         {
           "qubits": 24,
@@ -1759,7 +2021,10 @@
           "positive_count": 120,
           "q1": 15.5,
           "median": 64.0,
-          "q3": 6849.0
+          "q3": 6849.0,
+          "max_terms": 1529741,
+          "max_terms_per_qubit": 63739.208333333336,
+          "max_log10_pauli_fraction": -8.264821885100847
         },
         {
           "qubits": 25,
@@ -1767,7 +2032,10 @@
           "positive_count": 4,
           "q1": 54794.0,
           "median": 59658.0,
-          "q3": 64522.0
+          "q3": 64522.0,
+          "max_terms": 64522,
+          "max_terms_per_qubit": 2580.88,
+          "max_log10_pauli_fraction": -10.241791962369586
         },
         {
           "qubits": 26,
@@ -1775,7 +2043,10 @@
           "positive_count": 6,
           "q1": 12.0,
           "median": 12.0,
-          "q3": 18.0
+          "q3": 18.0,
+          "max_terms": 20,
+          "max_terms_per_qubit": 0.7692307692307693,
+          "max_log10_pauli_fraction": -14.35252977886304
         },
         {
           "qubits": 28,
@@ -1783,7 +2054,10 @@
           "positive_count": 18,
           "q1": 16.0,
           "median": 1972.5,
-          "q3": 18814.0
+          "q3": 18814.0,
+          "max_terms": 299440,
+          "max_terms_per_qubit": 10694.285714285714,
+          "max_log10_pauli_fraction": -11.381369943076582
         },
         {
           "qubits": 30,
@@ -1791,7 +2065,10 @@
           "positive_count": 14,
           "q1": 21.0,
           "median": 28.0,
-          "q3": 30319.0
+          "q3": 30319.0,
+          "max_terms": 36520,
+          "max_terms_per_qubit": 1217.3333333333333,
+          "max_log10_pauli_fraction": -13.49926897097661
         },
         {
           "qubits": 32,
@@ -1799,7 +2076,10 @@
           "positive_count": 61,
           "q1": 30.0,
           "median": 46.0,
-          "q3": 269.0
+          "q3": 269.0,
+          "max_terms": 69475,
+          "max_terms_per_qubit": 2171.09375,
+          "max_log10_pauli_fraction": -14.424091167045386
         },
         {
           "qubits": 34,
@@ -1807,7 +2087,10 @@
           "positive_count": 4,
           "q1": 48.0,
           "median": 48.0,
-          "q3": 48.0
+          "q3": 48.0,
+          "max_terms": 48,
+          "max_terms_per_qubit": 1.411764705882353,
+          "max_log10_pauli_fraction": -18.788798467775134
         },
         {
           "qubits": 35,
@@ -1815,7 +2098,10 @@
           "positive_count": 8,
           "q1": 37.0,
           "median": 48.0,
-          "q3": 56.0
+          "q3": 56.0,
+          "max_terms": 56,
+          "max_terms_per_qubit": 1.6,
+          "max_log10_pauli_fraction": -19.323911669472484
         },
         {
           "qubits": 36,
@@ -1823,7 +2109,10 @@
           "positive_count": 14,
           "q1": 24.0,
           "median": 36.0,
-          "q3": 16221.75
+          "q3": 16221.75,
+          "max_terms": 115563,
+          "max_terms_per_qubit": 3210.0833333333335,
+          "max_log10_pauli_fraction": -16.611340880261572
         },
         {
           "qubits": 37,
@@ -1831,7 +2120,10 @@
           "positive_count": 8,
           "q1": 36.0,
           "median": 46.0,
-          "q3": 39200.0
+          "q3": 39200.0,
+          "max_terms": 156644,
+          "max_terms_per_qubit": 4233.621621621622,
+          "max_log10_pauli_fraction": -17.081305914559692
         },
         {
           "qubits": 38,
@@ -1839,7 +2131,10 @@
           "positive_count": 2,
           "q1": 36.0,
           "median": 36.0,
-          "q3": 36.0
+          "q3": 36.0,
+          "max_terms": 36,
+          "max_terms_per_qubit": 0.9473684210526315,
+          "max_log10_pauli_fraction": -21.321977169695284
         },
         {
           "qubits": 39,
@@ -1847,7 +2142,10 @@
           "positive_count": 8,
           "q1": 39.0,
           "median": 50.0,
-          "q3": 62548.25
+          "q3": 62548.25,
+          "max_terms": 250013,
+          "max_terms_per_qubit": 6410.589743589743,
+          "max_log10_pauli_fraction": -18.08237707039258
         },
         {
           "qubits": 40,
@@ -1855,7 +2153,10 @@
           "positive_count": 24,
           "q1": 28.0,
           "median": 49.0,
-          "q3": 74.0
+          "q3": 74.0,
+          "max_terms": 81257,
+          "max_terms_per_qubit": 2031.425,
+          "max_log10_pauli_fraction": -19.172538868939284
         },
         {
           "qubits": 41,
@@ -1863,7 +2164,10 @@
           "positive_count": 4,
           "q1": 28.0,
           "median": 181071.0,
-          "q3": 362114.0
+          "q3": 362114.0,
+          "max_terms": 362114,
+          "max_terms_per_qubit": 8832.048780487805,
+          "max_log10_pauli_fraction": -19.12561432867333
         },
         {
           "qubits": 42,
@@ -1871,7 +2175,10 @@
           "positive_count": 4,
           "q1": 48.0,
           "median": 54.0,
-          "q3": 60.0
+          "q3": 60.0,
+          "max_terms": 60,
+          "max_terms_per_qubit": 1.4285714285714286,
+          "max_log10_pauli_fraction": -23.508368385390778
         },
         {
           "qubits": 44,
@@ -1879,7 +2186,10 @@
           "positive_count": 4,
           "q1": 80.0,
           "median": 5738.5,
-          "q3": 11803.0
+          "q3": 11803.0,
+          "max_terms": 13021,
+          "max_terms_per_qubit": 295.9318181818182,
+          "max_log10_pauli_fraction": -22.37599527952807
         },
         {
           "qubits": 45,
@@ -1887,7 +2197,10 @@
           "positive_count": 12,
           "q1": 60.0,
           "median": 331920.0,
-          "q3": 724672.0
+          "q3": 724672.0,
+          "max_terms": 870616,
+          "max_terms_per_qubit": 19347.022222222222,
+          "max_log10_pauli_fraction": -21.152872965489813
         },
         {
           "qubits": 47,
@@ -1895,7 +2208,10 @@
           "positive_count": 6,
           "q1": 87.0,
           "median": 108.0,
-          "q3": 1156176.75
+          "q3": 1156176.75,
+          "max_terms": 1541533,
+          "max_terms_per_qubit": 32798.574468085106,
+          "max_log10_pauli_fraction": -22.108866766196662
         },
         {
           "qubits": 48,
@@ -1903,7 +2219,10 @@
           "positive_count": 73,
           "q1": 30.0,
           "median": 76.0,
-          "q3": 53465.0
+          "q3": 53465.0,
+          "max_terms": 202289,
+          "max_terms_per_qubit": 4214.354166666667,
+          "max_log10_pauli_fraction": -23.59290731624171
         },
         {
           "qubits": 50,
@@ -1911,7 +2230,10 @@
           "positive_count": 2,
           "q1": 140.0,
           "median": 140.0,
-          "q3": 140.0
+          "q3": 140.0,
+          "max_terms": 140,
+          "max_terms_per_qubit": 2.8,
+          "max_log10_pauli_fraction": -27.95687153071988
         },
         {
           "qubits": 51,
@@ -1919,7 +2241,10 @@
           "positive_count": 6,
           "q1": 117.0,
           "median": 144.0,
-          "q3": 144.0
+          "q3": 144.0,
+          "max_terms": 144,
+          "max_terms_per_qubit": 2.823529411764706,
+          "max_log10_pauli_fraction": -28.54669706563083
         },
         {
           "qubits": 52,
@@ -1927,7 +2252,10 @@
           "positive_count": 10,
           "q1": 96.0,
           "median": 160.0,
-          "q3": 164.0
+          "q3": 164.0,
+          "max_terms": 164,
+          "max_terms_per_qubit": 3.1538461538461537,
+          "max_log10_pauli_fraction": -29.092275701006344
         },
         {
           "qubits": 54,
@@ -1935,7 +2263,10 @@
           "positive_count": 8,
           "q1": 102.0,
           "median": 1403203.0,
-          "q3": 3301460.0
+          "q3": 3301460.0,
+          "max_terms": 4786958,
+          "max_terms_per_qubit": 88647.37037037036,
+          "max_log10_pauli_fraction": -25.831179914641275
         },
         {
           "qubits": 55,
@@ -1943,7 +2274,10 @@
           "positive_count": 4,
           "q1": 72.0,
           "median": 1827828.5,
-          "q3": 3655585.0
+          "q3": 3655585.0,
+          "max_terms": 3655585,
+          "max_terms_per_qubit": 66465.18181818182,
+          "max_log10_pauli_fraction": -26.550342636424723
         },
         {
           "qubits": 56,
@@ -1951,7 +2285,10 @@
           "positive_count": 21,
           "q1": 28.0,
           "median": 128.0,
-          "q3": 46137.0
+          "q3": 46137.0,
+          "max_terms": 6712043,
+          "max_terms_per_qubit": 119857.91071428571,
+          "max_log10_pauli_fraction": -26.888504784274257
         },
         {
           "qubits": 60,
@@ -1959,7 +2296,10 @@
           "positive_count": 18,
           "q1": 112.0,
           "median": 58508.5,
-          "q3": 11864681.0
+          "q3": 11864681.0,
+          "max_terms": 15653329,
+          "max_terms_per_qubit": 260888.81666666668,
+          "max_log10_pauli_fraction": -28.92899276638419
         },
         {
           "qubits": 64,
@@ -1967,7 +2307,10 @@
           "positive_count": 16,
           "q1": 44.0,
           "median": 60.0,
-          "q3": 101581.0
+          "q3": 101581.0,
+          "max_terms": 521025,
+          "max_terms_per_qubit": 8141.015625,
+          "max_log10_pauli_fraction": -32.81498088272354
         },
         {
           "qubits": 68,
@@ -1975,7 +2318,10 @@
           "positive_count": 8,
           "q1": 72.0,
           "median": 384.0,
-          "q3": 384.0
+          "q3": 384.0,
+          "max_terms": 244977,
+          "max_terms_per_qubit": 3602.6029411764707,
+          "max_log10_pauli_fraction": -35.55095409835313
         },
         {
           "qubits": 72,
@@ -1983,7 +2329,10 @@
           "positive_count": 14,
           "q1": 51.5,
           "median": 136.0,
-          "q3": 219257.0
+          "q3": 219257.0,
+          "max_terms": 50677232,
+          "max_terms_per_qubit": 703850.4444444445,
+          "max_log10_pauli_fraction": -35.64350649000085
         },
         {
           "qubits": 76,
@@ -1991,7 +2340,10 @@
           "positive_count": 2,
           "q1": 151561.25,
           "median": 303086.5,
-          "q3": 454611.75
+          "q3": 454611.75,
+          "max_terms": 606137,
+          "max_terms_per_qubit": 7975.486842105263,
+          "max_log10_pauli_fraction": -39.97398854576948
         },
         {
           "qubits": 80,
@@ -1999,7 +2351,10 @@
           "positive_count": 14,
           "q1": 48.0,
           "median": 60.0,
-          "q3": 90.0
+          "q3": 90.0,
+          "max_terms": 388697,
+          "max_terms_per_qubit": 4858.7125,
+          "max_log10_pauli_fraction": -42.575188117518444
         },
         {
           "qubits": 88,
@@ -2007,7 +2362,10 @@
           "positive_count": 3,
           "q1": 46977.5,
           "median": 93921.0,
-          "q3": 103101.0
+          "q3": 103101.0,
+          "max_terms": 112281,
+          "max_terms_per_qubit": 1275.9204545454545,
+          "max_log10_pauli_fraction": -47.93097296495611
         },
         {
           "qubits": 92,
@@ -2015,7 +2373,10 @@
           "positive_count": 2,
           "q1": 48.0,
           "median": 48.0,
-          "q3": 48.0
+          "q3": 48.0,
+          "max_terms": 48,
+          "max_terms_per_qubit": 0.5217391304347826,
+          "max_log10_pauli_fraction": -53.708277964796956
         },
         {
           "qubits": 96,
@@ -2023,7 +2384,10 @@
           "positive_count": 27,
           "q1": 60.0,
           "median": 62.0,
-          "q3": 714817.0
+          "q3": 714817.0,
+          "max_terms": 1941329,
+          "max_terms_per_qubit": 20222.177083333332,
+          "max_log10_pauli_fraction": -51.509660025307475
         },
         {
           "qubits": 104,
@@ -2031,7 +2395,10 @@
           "positive_count": 4,
           "q1": 40.0,
           "median": 56.0,
-          "q3": 221611.75
+          "q3": 221611.75,
+          "max_terms": 886237,
+          "max_terms_per_qubit": 8521.509615384615,
+          "max_log10_pauli_fraction": -56.666689220432815
         },
         {
           "qubits": 112,
@@ -2039,7 +2406,10 @@
           "positive_count": 5,
           "q1": 56.0,
           "median": 70.0,
-          "q3": 311545.0
+          "q3": 311545.0,
+          "max_terms": 394225,
+          "max_terms_per_qubit": 3519.8660714285716,
+          "max_log10_pauli_fraction": -61.83497486688634
         },
         {
           "qubits": 120,
@@ -2047,7 +2417,10 @@
           "positive_count": 6,
           "q1": 73.5,
           "median": 742340.5,
-          "q3": 1599170.0
+          "q3": 1599170.0,
+          "max_terms": 1932213,
+          "max_terms_per_qubit": 16101.775,
+          "max_log10_pauli_fraction": -65.96114395962292
         },
         {
           "qubits": 128,
@@ -2055,7 +2428,10 @@
           "positive_count": 1,
           "q1": 86.0,
           "median": 86.0,
-          "q3": 86.0
+          "q3": 86.0,
+          "max_terms": 86,
+          "max_terms_per_qubit": 0.671875,
+          "max_log10_pauli_fraction": -75.12918043873562
         },
         {
           "qubits": 136,
@@ -2063,7 +2439,10 @@
           "positive_count": 4,
           "q1": 147.5,
           "median": 168.0,
-          "q3": 739967.25
+          "q3": 739967.25,
+          "max_terms": 2959365,
+          "max_terms_per_qubit": 21760.03676470588,
+          "max_log10_pauli_fraction": -75.40896028744295
         },
         {
           "qubits": 144,
@@ -2071,7 +2450,10 @@
           "positive_count": 4,
           "q1": 159.0,
           "median": 184.0,
-          "q3": 1582075.25
+          "q3": 1582075.25,
+          "max_terms": 6327749,
+          "max_terms_per_qubit": 43942.70138888889,
+          "max_log10_pauli_fraction": -79.895389507361
         },
         {
           "qubits": 152,
@@ -2079,7 +2461,10 @@
           "positive_count": 2,
           "q1": 1921214.25,
           "median": 3842344.5,
-          "q3": 5763474.75
+          "q3": 5763474.75,
+          "max_terms": 7684605,
+          "max_terms_per_qubit": 50556.61184210526,
+          "max_log10_pauli_fraction": -84.62749713281598
         },
         {
           "qubits": 176,
@@ -2087,7 +2472,10 @@
           "positive_count": 1,
           "q1": 74.0,
           "median": 74.0,
-          "q3": 74.0
+          "q3": 74.0,
+          "max_terms": 74,
+          "max_terms_per_qubit": 0.42045454545454547,
+          "max_log10_pauli_fraction": -104.09332675399041
         },
         {
           "qubits": 184,
@@ -2095,7 +2483,10 @@
           "positive_count": 2,
           "q1": 104.0,
           "median": 104.0,
-          "q3": 104.0
+          "q3": 104.0,
+          "max_terms": 104,
+          "max_terms_per_qubit": 0.5652173913043478,
+          "max_log10_pauli_fraction": -108.76200506504631
         },
         {
           "qubits": 192,
@@ -2103,7 +2494,10 @@
           "positive_count": 5,
           "q1": 116.0,
           "median": 120.0,
-          "q3": 134.0
+          "q3": 134.0,
+          "max_terms": 6910201,
+          "max_terms_per_qubit": 35990.630208333336,
+          "max_log10_pauli_fraction": -108.75602765489974
         },
         {
           "qubits": 208,
@@ -2111,7 +2505,10 @@
           "positive_count": 4,
           "q1": 86.0,
           "median": 120.0,
-          "q3": 2257655.75
+          "q3": 2257655.75,
+          "max_terms": 9030173,
+          "max_terms_per_qubit": 43414.293269230766,
+          "max_log10_pauli_fraction": -118.2727821256119
         },
         {
           "qubits": 224,
@@ -2119,7 +2516,10 @@
           "positive_count": 2,
           "q1": 127.5,
           "median": 135.0,
-          "q3": 142.5
+          "q3": 142.5,
+          "max_terms": 150,
+          "max_terms_per_qubit": 0.6696428571428571,
+          "max_log10_pauli_fraction": -132.6853467984079
         },
         {
           "qubits": 240,
@@ -2127,7 +2527,10 @@
           "positive_count": 6,
           "q1": 157.5,
           "median": 7269440.5,
-          "q3": 15675938.0
+          "q3": 15675938.0,
+          "max_terms": 19027789,
+          "max_terms_per_qubit": 79282.45416666666,
+          "max_log10_pauli_fraction": -137.21500959184726
         },
         {
           "qubits": 272,
@@ -2135,7 +2538,10 @@
           "positive_count": 2,
           "q1": 360.0,
           "median": 360.0,
-          "q3": 360.0
+          "q3": 360.0,
+          "max_terms": 360,
+          "max_terms_per_qubit": 1.3235294117647058,
+          "max_log10_pauli_fraction": -161.20401514043849
         },
         {
           "qubits": 288,
@@ -2143,7 +2549,10 @@
           "positive_count": 2,
           "q1": 15702396.25,
           "median": 31404612.5,
-          "q3": 47106828.75
+          "q3": 47106828.75,
+          "max_terms": 62809045,
+          "max_terms_per_qubit": 218086.96180555556,
+          "max_log10_pauli_fraction": -165.5952553123668
         }
       ]
     }

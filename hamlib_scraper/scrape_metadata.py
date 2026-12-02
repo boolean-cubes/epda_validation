@@ -1,4 +1,4 @@
-"""Download metadata CSVs from the HamLib chemistry directory tree."""
+"""Download metadata CSVs from a HamLib directory tree."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -10,12 +10,18 @@ import json
 from pathlib import Path, PurePosixPath
 import sys
 from tempfile import NamedTemporaryFile
+from threading import Lock
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-DEFAULT_URL = "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/chemistry/"
+DATASET_URLS = {
+    name: f"https://portal.nersc.gov/cfs/m888/dcamps/hamlib/{name}/"
+    for name in ("chemistry", "condensedmatter")
+}
+DEFAULT_URL = DATASET_URLS["chemistry"]
+METADATA_ROOT = Path("metadata")
 MANIFEST = "manifest.json"
 ACCEPTED = {"downloaded", "cached"}
 MAX_BYTES = 64 * 1024 * 1024
@@ -129,12 +135,13 @@ class ScopedRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch(tree, url, timeout):
+def fetch(tree, url, timeout, pace):
     directory = urlsplit(url).path.endswith("/")
     opener = build_opener(ScopedRedirect(tree, directory))
-    request = Request(url, headers={"User-Agent": "HamLibChemistryMetadata/1.0"})
+    request = Request(url, headers={"User-Agent": "HamLibMetadata/1.0"})
     for attempt in range(3):
         try:
+            pace()
             with opener.open(request, timeout=timeout) as response:
                 if directory and response.headers.get_content_type() not in {
                     "text/html", "application/xhtml+xml"
@@ -145,26 +152,38 @@ def fetch(tree, url, timeout):
                     raise ValueError(f"Response exceeds {MAX_BYTES // 1024**2} MiB")
                 return data, response.geturl()
         except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
-            permanent = isinstance(exc, HTTPError) and exc.code not in {
-                408, 429, 500, 502, 503, 504
-            }
+            permanent = isinstance(exc, HTTPError) and (
+                exc.code not in {408, 500, 502, 503, 504}
+                or "Retry-After" in exc.headers
+            )
             if attempt == 2 or permanent:
                 raise
             time.sleep(2**attempt)
 
 
-def scrape(root_url, out, *, refresh=False, timeout=25, workers=4):
+def scrape(root_url, out, *, refresh=False, timeout=25, workers=1, request_delay=0.5):
     tree = DirectoryTree(root_url)
     manifest_path = out / MANIFEST
     manifest = {"root_url": tree.root_url, "directories": [], "files": [], "errors": []}
     cached_urls = {}
-    if manifest_path.is_file() and not refresh:
+    if manifest_path.is_file():
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if previous["root_url"] == tree.root_url:
+        if previous["root_url"] != tree.root_url:
+            raise ValueError(f"Choose a different metadata directory. {out} caches {previous['root_url']}")
+        if not refresh:
             cached_urls = {
                 entry["path"]: entry["url"] for entry in previous["files"]
                 if entry["status"] in ACCEPTED
             }
+
+    lock = Lock()
+    last_request = float("-inf")
+
+    def pace():
+        nonlocal last_request
+        with lock:
+            time.sleep(max(0, request_delay - (time.monotonic() - last_request)))
+            last_request = time.monotonic()
 
     def fetch_csv(item):
         relative, url = item
@@ -177,7 +196,7 @@ def scrape(root_url, out, *, refresh=False, timeout=25, workers=4):
                         return {**entry, "status": "cached"}
                 except (UnicodeError, csv.Error):
                     pass
-            data, _ = fetch(tree, url, timeout)
+            data, _ = fetch(tree, url, timeout, pace)
             if not is_metadata(data):
                 return {**entry, "status": "skipped", "reason": "Missing count headers"}
             atomic_write(destination, data)
@@ -191,7 +210,7 @@ def scrape(root_url, out, *, refresh=False, timeout=25, workers=4):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending:
             urls, pending = pending, []
-            futures = [pool.submit(fetch, tree, url, timeout) for url in urls]
+            futures = [pool.submit(fetch, tree, url, timeout, pace) for url in urls]
             for url, future in zip(urls, futures):
                 try:
                     data, final_url = future.result()
@@ -221,20 +240,40 @@ def scrape(root_url, out, *, refresh=False, timeout=25, workers=4):
     return 0 if count and not manifest["errors"] else 1
 
 
+def add_dataset_options(parser):
+    parser.add_argument("--dataset", choices=DATASET_URLS, help="Select one HamLib collection")
+    parser.add_argument("--metadata-dir", type=Path)
+
+
+def metadata_directory(args):
+    return args.metadata_dir or METADATA_ROOT / (args.dataset or "chemistry")
+
+
 def add_scrape_options(parser):
-    parser.add_argument("--root-url", default=DEFAULT_URL)
-    parser.add_argument("--metadata-dir", type=Path, default=Path("metadata"))
+    add_dataset_options(parser)
+    parser.add_argument("--root-url", help="Override the collection URL")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--timeout", type=float, default=25)
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--request-delay", type=float, default=0.5,
+                        help="Minimum seconds between request starts (default: 0.5)")
 
 
 def scrape_from_args(args):
-    if args.timeout <= 0 or args.workers < 1:
-        raise ValueError("Timeout and worker count must be positive.")
+    if not 0 < args.timeout < float("inf") or args.workers < 1:
+        raise ValueError("Timeout must be finite and positive, and workers must be positive.")
+    if not 0 <= args.request_delay < float("inf"):
+        raise ValueError("Request delay must be finite and nonnegative.")
+    if args.root_url:
+        source = next((name for name, url in DATASET_URLS.items()
+                       if args.root_url.rstrip("/") == url.rstrip("/")), None)
+        if args.dataset and source and args.dataset != source:
+            raise ValueError(f"The root URL identifies {source}, not {args.dataset}.")
+        args.dataset = args.dataset or source
     return scrape(
-        args.root_url, args.metadata_dir, refresh=args.refresh,
-        timeout=args.timeout, workers=args.workers,
+        args.root_url or DATASET_URLS.get(args.dataset, DEFAULT_URL),
+        metadata_directory(args), refresh=args.refresh, timeout=args.timeout,
+        workers=args.workers, request_delay=args.request_delay,
     )
 
 
