@@ -359,7 +359,7 @@ def analyze(root, out, *, dataset=None, min_comparison_sizes=MIN_COMPARISON_SIZE
             out / "lattice_series.csv",
             ["family", "lattice", "boundary", "shape", "coupling", "encoding", "cutoff",
              "hamiltonians", "qubit_sizes", "qubits_min", "qubits_max", "max_terms",
-             "max_terms_per_qubit", "training_power_exponent", "holdout_linear_log_rmse",
+             "max_terms_per_qubit", "training_linear_coefficient", "training_power_exponent", "holdout_linear_log_rmse",
              "holdout_power_log_rmse"],
             lattice_rows,
         )

@@ -10,6 +10,15 @@ python run_pipeline.py --dataset condensedmatter --offline
 
 For the first condensed-matter run with an empty metadata cache, use `python run_pipeline.py --dataset condensedmatter`. The crawler requests directory listings and CSVs with one worker and at least half a second between request starts by default. Keep using `--offline` after the download, and reserve `--refresh` for an intentional refresh. Condensed matter defaults to `condensedmatter_metadata` and `condensedmatter_results`. Chemistry defaults to `metadata` and `results`. You can override these paths with `--metadata-dir` and `--report-dir`. To analyze one CSV offline, pass its path as `--metadata-dir`.
 
+The checked-in [overview](results/report.md) and [PDF](results/scaling_report.pdf) cover both collections. The condensed-matter cache used for those results is identified by [CSV checksums](results/condensedmatter/SHA256SUMS). From this directory, regenerate the combined reports with an existing cache as follows.
+
+```bash
+python fit_scaling.py --dataset chemistry --report-dir results
+python validate_chemistry.py --output results/chemistry_validation.md
+python fit_scaling.py --dataset condensedmatter --metadata-dir condensedmatter_metadata --report-dir results/condensedmatter
+python render_report.py --report-dir results --include-condensedmatter
+```
+
 `family_summary.csv` and `model_comparison.csv` summarize the directory-level screen. `size_summary.csv` records per-size maxima, M/n, and log₁₀(M/4ⁿ) at the maximum, alongside the positive-count median and quartiles. The condensed-matter `lattice_series.csv` compares fixed-linear and free-power predictions on the largest three qubit sizes, trained on smaller sizes. Its rows fix lattice type, boundary condition, transverse width where applicable, coupling, encoding, and onsite cutoff.
 
 ## Chemistry findings

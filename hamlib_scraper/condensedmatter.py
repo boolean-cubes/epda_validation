@@ -28,6 +28,12 @@ LINEAR_BOUNDS = {
     "heisenberg": ("10n", lambda n, m: m <= 10 * n),
     "fermihubbard": ("7.5n + 1", lambda n, m: 2 * m <= 15 * n + 2),
 }
+BENCHMARK_SERIES = {
+    "tfim": ("h-1", "", ""),
+    "heisenberg": ("h-1", "", ""),
+    "fermihubbard": ("U-4", "jw", ""),
+    "bosehubbard": ("U-10", "gray", "8"),
+}
 
 
 def classify(dataset):
@@ -59,6 +65,7 @@ def holdout(by_qubits):
     linear_error = y[-3:] - (linear_intercept + x[-3:])
     power_error = y[-3:] - (intercept + slope * x[-3:])
     return dict(
+        training_linear_coefficient=float(np.exp(linear_intercept)),
         training_power_exponent=float(slope),
         holdout_linear_log_rmse=float(np.sqrt(np.mean(linear_error**2))),
         holdout_power_log_rmse=float(np.sqrt(np.mean(power_error**2))),
@@ -92,12 +99,20 @@ def summarize_lattices(family, records):
             **holdout(by_qubits),
         ))
     tested = [row for row in rows if "holdout_linear_log_rmse" in row]
+    benchmark = next((
+        row for row in tested
+        if row["lattice"] == "1D-grid" and row["boundary"] == "pbc"
+        and (row["coupling"], row["encoding"], row["cutoff"]) == BENCHMARK_SERIES.get(model)
+    ), None)
     summary = dict(
         series=len(rows), holdout_series=len(tested), unclassified_rows=unclassified,
         max_terms=max((record.terms for record in records), default=None),
         max_terms_per_qubit=max((record.terms / record.qubits for record in records), default=None),
         median_linear_log_rmse=float(np.median([row["holdout_linear_log_rmse"] for row in tested]))
         if tested else None,
+        median_power_log_rmse=float(np.median([row["holdout_power_log_rmse"] for row in tested]))
+        if tested else None,
+        benchmark=benchmark,
         bound=bound[0] if bound else None,
         bound_violations=sum(
             not bound[1](record.qubits, record.terms)
