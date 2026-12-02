@@ -793,5 +793,5 @@ def main() -> None:
         plot_results(df, run_pennylane=run_pennylane, outdir=outdir)
 
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
