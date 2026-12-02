@@ -21,6 +21,7 @@ DATASET_URLS = {
     for name in ("chemistry", "condensedmatter")
 }
 DEFAULT_URL = DATASET_URLS["chemistry"]
+METADATA_ROOT = Path("metadata")
 MANIFEST = "manifest.json"
 ACCEPTED = {"downloaded", "cached"}
 MAX_BYTES = 64 * 1024 * 1024
@@ -240,12 +241,12 @@ def scrape(root_url, out, *, refresh=False, timeout=25, workers=1, request_delay
 
 
 def add_dataset_options(parser):
-    parser.add_argument("--dataset", choices=DATASET_URLS, help="HamLib collection (default: chemistry)")
+    parser.add_argument("--dataset", choices=DATASET_URLS, help="Select one HamLib collection")
     parser.add_argument("--metadata-dir", type=Path)
 
 
 def metadata_directory(args):
-    return args.metadata_dir or Path("condensedmatter_metadata" if args.dataset == "condensedmatter" else "metadata")
+    return args.metadata_dir or METADATA_ROOT / (args.dataset or "chemistry")
 
 
 def add_scrape_options(parser):

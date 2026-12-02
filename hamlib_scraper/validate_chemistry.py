@@ -13,6 +13,7 @@ from fit_scaling import (
     MODELS, MODEL_BY_NAME, fit_model, input_files, predict_log, read_instances, rmse,
     summarize_sizes,
 )
+from scrape_metadata import METADATA_ROOT
 
 ENCODED = re.compile(r"/ham_(BK|JW|parity)(.*)")
 ENERGY = re.compile(r"/enc_(gray|stdbinary|unary)_dvalues_(d-level-\d+|\d+(?:-\d+)*)")
@@ -208,7 +209,7 @@ def audit(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--metadata-dir", type=Path, default=Path("metadata"))
+    parser.add_argument("--metadata-dir", type=Path, default=METADATA_ROOT / "chemistry")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:

@@ -1,23 +1,20 @@
 # HamLib term-count analysis
 
-From this directory, install the dependencies with `python -m pip install -r requirements.txt`. Reuse cached metadata for analysis and report rendering.
+From this directory, install the dependencies:
 
 ```bash
-python run_pipeline.py --offline --report-dir /tmp/hamlib-chemistry
-python validate_chemistry.py --output /tmp/hamlib-chemistry/validation.md
-python run_pipeline.py --dataset condensedmatter --offline
+python -m pip install -r requirements.txt
 ```
 
-For the first condensed-matter run with an empty metadata cache, use `python run_pipeline.py --dataset condensedmatter`. The crawler requests directory listings and CSVs with one worker and at least half a second between request starts by default. Keep using `--offline` after the download, and reserve `--refresh` for an intentional refresh. Condensed matter defaults to `condensedmatter_metadata` and `condensedmatter_results`. Chemistry defaults to `metadata` and `results`. You can override these paths with `--metadata-dir` and `--report-dir`. To analyze one CSV offline, pass its path as `--metadata-dir`.
-
-The checked-in [overview](results/report.md) and [PDF](results/scaling_report.pdf) cover both collections. The condensed-matter cache used for those results is identified by [CSV checksums](results/condensedmatter/SHA256SUMS). From this directory, regenerate the combined reports with an existing cache as follows.
+Rerun the full scaling experiment:
 
 ```bash
-python fit_scaling.py --dataset chemistry --report-dir results
-python validate_chemistry.py --output results/chemistry_validation.md
-python fit_scaling.py --dataset condensedmatter --metadata-dir condensedmatter_metadata --report-dir results/condensedmatter
-python render_report.py --report-dir results --include-condensedmatter
+python run_pipeline.py
 ```
+
+This fetches the chemistry and condensed-matter metadata CSVs into `metadata/chemistry/` and `metadata/condensedmatter/`, then regenerates the combined [overview](results/report.md), [PDF](results/scaling_report.pdf), and analysis tables under `results/`. The crawler defaults to one worker and at least half a second between request starts. After the first download, use `python run_pipeline.py --offline` to regenerate the results from cache. Use `--refresh` when you want to redownload cached CSVs.
+
+Use `--dataset chemistry` or `--dataset condensedmatter` for a single collection. Use `--metadata-dir` to point to a single local cache or CSV and `--report-dir` to choose where the reports are written. When both collections run, the condensed-matter tables are under the report directory's `condensedmatter/` subdirectory.
 
 `family_summary.csv` and `model_comparison.csv` summarize the directory-level screen. `size_summary.csv` records per-size maxima, M/n, and log₁₀(M/4ⁿ) at the maximum, alongside the positive-count median and quartiles. The condensed-matter `lattice_series.csv` compares fixed-linear and free-power predictions on the largest three qubit sizes, trained on smaller sizes. Its rows fix lattice type, boundary condition, transverse width where applicable, coupling, encoding, and onsite cutoff.
 
