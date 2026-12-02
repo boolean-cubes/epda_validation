@@ -18,6 +18,9 @@
           python314Packages.numpy
           python314Packages.matplotlib
           python314Packages.pandas
+          python314Packages.h5py
+          python314Packages.qiskit
+          python314Packages.scipy
         ];
       };
 
