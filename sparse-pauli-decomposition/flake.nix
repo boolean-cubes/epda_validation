@@ -21,6 +21,7 @@
           python314Packages.h5py
           python314Packages.qiskit
           python314Packages.scipy
+          python314Packages.pytest
         ];
       };
 

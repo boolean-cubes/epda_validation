@@ -27,6 +27,8 @@ def parse_ops_str(ops_str: str) -> tuple[int, int]:
                 mask = 1 << int(qubit_num)
                 x = x | mask
                 z = z | mask
+            else:
+                raise ValueError(f"The pauli must be one of X, Y or Z, got {pauli_str}")
         return (x, z)
     else:
         return (0, 0)
@@ -39,11 +41,11 @@ def bsf_to_psd(bsf_terms: dict[Label, complex], num_qubits: int) -> SparsePauliO
         x_bit_str = format(pauli_term[0], f"0{num_qubits}b")
         z_bit_str = format(pauli_term[1], f"0{num_qubits}b")
 
-        x_bit_arr = list(x_bit_str)
+        x_bit_arr = list(x_bit_str)[::-1]
         x_bit_arr = [int(x) for x in x_bit_arr]
         x_terms.append(x_bit_arr)
 
-        z_bit_arr = list(z_bit_str)
+        z_bit_arr = list(z_bit_str)[::-1]
         z_bit_arr = [int(z) for z in z_bit_arr]
         z_terms.append(z_bit_arr)
 
@@ -135,19 +137,17 @@ def main():
             comparison = compare_decompositions(oracle.alpha, recovered)
             print(comparison)
 
-            if residual_check_passed and comparison["missing"] >= 0:
+            if residual_check_passed:
                 matrix = operator.to_matrix(sparse=True)
-                eigenvalues, eigenvectors = eigsh(matrix, k=k, which="SA")
-                ground_energy = eigenvalues[0]
+                eigenvalues_orig, eigenvectors = eigsh(matrix, k=k, which="SA")
+                ground_energy = eigenvalues_orig[0]
 
                 recovered_operator = bsf_to_psd(recovered, num_qubits)
                 recovered_matrix = recovered_operator.to_matrix(sparse=True)
-                eigenvalues, eigenvectors = eigsh(recovered_matrix, k=k, which="SA")
-                recovered_ground_energy = eigenvalues[0]
+                eigenvalues_recv, eigenvectors = eigsh(recovered_matrix, k=k, which="SA")
+                recovered_ground_energy = eigenvalues_recv[0]
 
                 print(f"energy error: {abs(ground_energy - recovered_ground_energy)}")
-
-            if residual_check_passed:
                 break
     
 if __name__ == "__main__":
