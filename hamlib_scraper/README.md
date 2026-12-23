@@ -20,6 +20,14 @@ Use `--dataset chemistry` or `--dataset condensedmatter` for a single collection
 
 ## Chemistry findings
 
+Generate the slide-ready quartic plot from the checked-in standard electronic metadata:
+
+```bash
+python plot_standard_quartic.py --output-dir ./figures
+```
+
+The script writes a PNG and a vector PDF using the dependencies above. Edit the presentation settings near the top of the script to customize the plot.
+
 The cached snapshot reproduces 33 directories and 3,678 encoded records. Three directories met the original six-size screen, and zero passed. All 90 standard and 55 transition-metal encoding triplets match exactly in qubit and term counts. Retaining only Jordan–Wigner leaves both median curves unchanged.
 
 On the three largest sizes held out together, the standard family had a log RMSE of 0.289 for the fixed quartic fit and 0.314 for the finite-size-corrected power law. The transition-metal data favored the free power law (0.113) over the fixed quartic fit (0.590). These are retrospective predictions on the observed size range. The two electronic families have a structural O(n⁴) support bound for fully encoded one- and two-body Hamiltonians. The standard family's fitted limiting exponent of 4.48 is a finite-range description. At fixed geometry, spacing label R1.0, and STO-6G basis, the linear hydrogen series provides 17 sizes from 4 to 120 qubits and tracks a fixed quartic fit closely (tail log RMSE 0.001).
@@ -27,6 +35,14 @@ On the three largest sizes held out together, the standard family had a log RMSE
 The pooled vibrational directory includes 501 energy Hamiltonians and 1,188 dipole operators. Its aggregate curve mixes different operators, molecules, encodings, and truncations. None of the 107 controlled energy series has six positive qubit sizes, so their scaling remains unresolved under this screen.
 
 ## Condensed-matter findings
+
+Generate the slide-ready linear fit for periodic 1D Fermi–Hubbard at U/t = 4 in Jordan–Wigner encoding:
+
+```bash
+python plot_fermi_hubbard_linear.py --output-dir ./figures
+```
+
+The script reads the checked-in metadata and writes a PNG and a vector PDF.
 
 The metadata snapshot contains 51,492 encoded rows. Coupling and encoding variants can share identical counts. For example, all 4,896 matched Fermi–Hubbard triplets agree across BK, JW, and parity. No pooled family passes the super-polynomial screen. The linear fits on controlled series have median tail log RMSE between 0.003 and 0.006, with larger prediction errors in some open-boundary 3D series.
 
