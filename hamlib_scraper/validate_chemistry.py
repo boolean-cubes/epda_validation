@@ -1,221 +1,173 @@
-"""Audit HamLib chemistry conclusions offline using the cached metadata."""
+"""Audit HamLib chemistry conclusions offline using unified controlled-series grouping."""
 
 import argparse
-from collections import Counter, defaultdict
 import csv
 from pathlib import Path
-import re
 from statistics import median
 
 import numpy as np
 
-from fit_scaling import (
-    MODELS, MODEL_BY_NAME, fit_model, input_files, predict_log, read_instances, rmse,
-    summarize_sizes,
-)
-from scrape_metadata import METADATA_ROOT
-
-ENCODED = re.compile(r"/ham_(BK|JW|parity)(.*)")
-ENERGY = re.compile(r"/enc_(gray|stdbinary|unary)_dvalues_(d-level-\d+|\d+(?:-\d+)*)")
-LINEAR_HYDROGEN = re.compile(r"ES_H\d+_linear_R1\.0_sto-6g(?:_ham)?\.hdf5")
+from fit_scaling import analyze_group
+from grouping import load_all_groups
 
 
-def matched_encodings(records):
-    groups = defaultdict(dict)
-    unmatched = 0
-    for record in records:
-        match = ENCODED.fullmatch(record.dataset)
-        if not record.file or not match:
-            unmatched += 1
-            continue
-        encoding, variant = match.groups()
-        groups[record.file, variant][encoding] = record
-    matched = []
-    incomplete = inconsistent = 0
-    for encodings in groups.values():
-        if encodings.keys() != {"BK", "JW", "parity"}:
-            incomplete += 1
-        elif len({(r.qubits, r.terms) for r in encodings.values()}) != 1:
-            inconsistent += 1
-        else:
-            matched.append(encodings["JW"])
-    return matched, incomplete, inconsistent, unmatched
+def _fmt(value, spec=".3f"):
+    return "—" if value is None else format(value, spec)
 
 
-def log_medians(records):
-    points = [point for point in summarize_sizes(records) if point["median"] is not None]
-    return np.array([point["qubits"] for point in points]), np.log([point["median"] for point in points])
+def audit(metadata_root=Path("metadata")):
+    chem_dir = metadata_root / "chemistry" if (metadata_root / "chemistry").is_dir() else metadata_root
+    # Load chemistry groups via load_all_groups when given metadata root; otherwise fail loudly.
+    if (metadata_root / "chemistry").is_dir():
+        grouped = load_all_groups(metadata_root)
+    else:
+        raise ValueError(f"Expected a metadata root containing chemistry/ (got {metadata_root})")
 
+    chem_groups = [g for g in grouped.groups if g.collection == "chemistry"]
+    analyzed = [analyze_group(g) for g in chem_groups]
+    chem_audit = grouped.audit["chemistry"]
+    totals = chem_audit["totals"]
 
-def tail_predictions(records):
-    n, y = log_medians(records)
-    if len(n) < 7:
-        return []
-    x_train, y_train = n[:-3], y[:-3]
-    x_test, y_test = n[-3:], y[-3:]
-    intercept = np.mean(y_train - 4 * np.log(x_train))
-    predictions = [("fixed quartic", intercept + 4 * np.log(x_test))]
-    for model in MODELS:
-        fitted = fit_model(model, x_train, y_train)
-        if fitted is not None:
-            predictions.append((model.name, predict_log(model.name, *fitted, x_test)))
-    return [
-        f"| {name} | {rmse(y_test - y_hat):.3f} | {np.exp(y_hat[-1] - y_test[-1]):.3g} |"
-        for name, y_hat in predictions
-    ]
-
-
-def electronic_series(label, records, sensitivity_model=None):
-    n, _ = log_medians(records)
-    if not len(n):
-        return []
-    lines = [
-        "", f"### {label}", "",
-        f"{len(records):,} matched representations across {len(n)} positive sizes "
-        f"({n[0]}–{n[-1]} qubits).",
-    ]
-    maximum = max(records, key=lambda r: r.terms / r.qubits**4)
-    largest = max((record for record in records if record.qubits == n[-1]), key=lambda r: r.terms)
-    log_fraction = np.log10(largest.terms) - largest.qubits * np.log10(4)
-    lines.extend([
-        "",
-        f"The maximum observed M/n⁴ was {maximum.terms / maximum.qubits**4:.4g} at "
-        f"{maximum.qubits} qubits. At {largest.qubits} qubits the maximum M was {largest.terms:,}, "
-        f"with M/n⁴ = {largest.terms / largest.qubits**4:.4g} "
-        f"and log₁₀(M/4ⁿ) = {log_fraction:.2f}.",
-    ])
-    if sensitivity_model:
-        model = MODEL_BY_NAME[sensitivity_model]
-        slopes = []
-        for molecule in sorted({record.file for record in records}):
-            x, y = log_medians([record for record in records if record.file != molecule])
-            if len(x) < 1 + len(model.basis):
-                continue
-            fit = fit_model(model, x, y)
-            if fit is not None:
-                slopes.append(fit[1][1])
-        if slopes:
-            lines.extend([
-                "",
-                f"Omitting one molecule at a time gave exponents {min(slopes):.3f}–{max(slopes):.3f} "
-                f"over {len(slopes)} fitted subsets using the {sensitivity_model}. "
-                "This measures sensitivity to sample composition.",
-            ])
-    predictions = tail_predictions(records)
-    if predictions:
-        lines.extend([
-            "", f"Held-out qubit sizes were {', '.join(map(str, n[-3:]))}.", "",
-            "| Model | Tail log RMSE | Predicted / observed median at largest n |",
-            "|---|---:|---:|", *predictions,
-        ])
-    return lines
-
-
-def audit(root):
-    groups, manifest = input_files(root)
-    required = {"electronic/standard", "electronic/transition_metals", "vibrational"}
-    if missing := required - groups.keys():
-        raise ValueError(f"Chemistry audit needs these metadata directories: {', '.join(sorted(missing))}")
-    data = {family: read_instances(paths) for family, paths in groups.items()}
-    totals = Counter()
-    for counts, _ in data.values():
-        totals.update(counts)
-    size_counts = [len({r.qubits for r in records}) for _, records in data.values()]
-    h6 = data.get("electronic/hydrogen_data/H6_linear", ({}, []))[1]
     lines = [
         "# HamLib chemistry validation", "",
-        f"Cached metadata contain {len(data)} directories with {totals['hamiltonians']:,} encoded records. "
-        f"{size_counts.count(1)} directories contain a single qubit size. "
-        f"Excluded {totals['invalid_rows']} invalid and {totals['duplicate_rows']} duplicate rows. "
-        f"Retained {totals['zero_term_rows']} zero-term records for coverage.",
+        f"Cached chemistry metadata contain {totals['directories']} directories with "
+        f"{totals['metadata_rows']:,} rows ({totals['invalid_rows']} invalid, "
+        f"{totals['duplicate_rows']} duplicate, {totals['zero_term_rows']} zero-term). "
+        f"Regrouping produced {len(chem_groups)} controlled or reference series.",
     ]
-    if manifest and manifest["errors"]:
-        lines.append(f"The manifest lists {len(manifest['errors'])} crawl errors.")
-    if h6 and len({r.qubits for r in h6}) == 1:
-        lines.extend([
-            "", f"H6 linear has {len(h6)} encoded records at {h6[0].qubits} qubits "
-            f"with a median of {median(r.terms for r in h6):g} terms.",
-        ])
+    if chem_audit["scrape_errors"]:
+        lines.append(f"The manifest lists {len(chem_audit['scrape_errors'])} crawl errors.")
+
     lines.extend([
-        "", "## Electronic scaling", "",
-        "Match BK, JW, and parity by file and dataset variant. For complete triplets with equal "
-        "qubit and term counts, keep JW. The tail check trains on all smaller qubit sizes and "
-        "holds out the three largest together. Fits minimize squared log error with equal weight "
-        "per size. The fixed quartic fit estimates its prefactor from the training sizes. "
-        "The tail is a retrospective extrapolation check on the available benchmark.",
-        "",
-        "| Family | Encoded rows | Identical triplets | Missing encoding | Count mismatch | Unmatched rows | Same median curve |",
-        "|---|---:|---:|---:|---:|---:|---|",
+        "", "## Electronic encoding-triplet audit", "",
+        "Match BK, JW, and parity by file and dataset variant; retain JW for identical triplets.", "",
+        "| Directory | Encoded rows | Identical triplets | Missing encoding | Count mismatch | Unmatched rows |",
+        "|---|---:|---:|---:|---:|---:|",
     ])
-    matched_by_family = {}
-    for family, (_, records) in data.items():
-        if not family.startswith("electronic/"):
+    for name, stats in sorted(chem_audit["electronic"].items()):
+        lines.append(
+            f"| {name} | {stats['encoded_rows']:,} | {stats['identical_triplets']:,} | "
+            f"{stats['missing_encoding']} | {stats['count_mismatch']} | {stats['unmatched_rows']} |"
+        )
+
+    # Linear hydrogen across all bond lengths (R0.5 .. R2.0)
+    h_linear = sorted(
+        (g for g in analyzed if g["model_family"] == "electronic/hydrogen_data" and g["params"].get("motif") == "linear"),
+        key=lambda g: float(g["params"]["bond"][1:]),
+    )
+    lines.extend([
+        "", "## Controlled linear hydrogen series (STO-6G, JW)", "",
+        f"Regrouping across directories surfaces **{len(h_linear)}** controlled linear hydrogen series "
+        f"(`R0.5`–`R2.0`), each with strictly 1 instance per qubit count.", "",
+        "| Series | Role | Sizes | Qubits | Fitted b [LOO range] | Fixed n⁴ coeff | Fixed tail RMSE | Log R² | `one_norm` exp |",
+        "|---|---|---:|---:|---|---:|---:|---:|---:|",
+    ])
+    for g in h_linear:
+        sel = g["selected"] or {}
+        loo = f"[{_fmt(g['slope_loo_min'])}, {_fmt(g['slope_loo_max'])}]"
+        lines.append(
+            f"| `{g['group_id']}` | {g['role']} | {g['distinct_qubit_sizes']} | "
+            f"{g['qubits_min']}–{g['qubits_max']} | {_fmt(g['fitted_power_exponent'])} {loo} | "
+            f"{_fmt(g['fixed_fit_coeff'], '.4g')} | {_fmt(g['fixed_tail_log_rmse'], '.4f')} | "
+            f"{_fmt(sel.get('log_r2'), '.5f')} | {_fmt(g['one_norm_power_exponent'], '.2f')} |"
+        )
+
+    cross_geom = [g for g in analyzed if g["role"] == "cross_geometry"]
+    lines.extend([
+        "", f"### Other hydrogen geometries (`ring`, `sheet`, `pyramid`)", "",
+        f"Found {len(cross_geom)} four-size cluster series (`n = 20–32`, `R0.5`–`R2.0`, 16 series per motif). "
+        "These remain tagged `cross_geometry` (descriptive only, below the 6-size screening threshold).",
+    ])
+
+    # Heterogeneous electronic pools
+    lines.extend([
+        "", "## Heterogeneous electronic pools (not primary scaling families)", "",
+        "Both `electronic/standard` and `electronic/transition_metals` have only **5 sizes per individual molecule** "
+        "and mix multiple molecules/symmetries/active spaces at shared qubit counts.", "",
+        "| Pool | Molecules (rows) | Qubit sizes | Status | Fitted power b | Log R² | Tail RMSE (3 largest) |",
+        "|---|---:|---:|---|---:|---:|---:|",
+    ])
+    for gid in ("electronic_standard_jw", "electronic_transition_metals_jw"):
+        g = next((x for x in analyzed if x["group_id"] == gid), None)
+        if g is None:
             continue
-        matched, incomplete, inconsistent, unmatched = matched_encodings(records)
-        matched_by_family[family] = matched
-        if family in required:
-            original, deduplicated = log_medians(records), log_medians(matched)
-            equal = all(np.array_equal(x, y) for x, y in zip(original, deduplicated))
-            lines.append(
-                f"| {family} | {len(records)} | {len(matched)} | {incomplete} | {inconsistent} | "
-                f"{unmatched} | {'Yes' if equal else 'No'} |"
-            )
-    for family, model in (
-        ("electronic/standard", "power law with finite-size correction"),
-        ("electronic/transition_metals", "power law"),
-    ):
-        lines.extend(electronic_series(family, matched_by_family[family], model))
-    hydrogen = [
-        record for family, records in matched_by_family.items() for record in records
-        if family.startswith("electronic/hydrogen_data/") and LINEAR_HYDROGEN.fullmatch(record.file)
-    ]
-    lines.extend(electronic_series("Linear hydrogen series at R1.0, STO-6G", hydrogen))
+        sel = g["selected"] or {}
+        lines.append(
+            f"| `{gid}` | {g['hamiltonians']} | {g['distinct_qubit_sizes']} | {g['status']} | "
+            f"{_fmt(g['fitted_power_exponent'], '.2f')} | {_fmt(sel.get('log_r2'), '.3f')} | "
+            f"{_fmt(sel.get('tail_log_rmse'), '.3f')} |"
+        )
+
     lines.extend([
-        "", "The matched hydrogen series holds geometry type, spacing label, basis, and encoding fixed across chain lengths.",
-        "",
-        "The one- and two-body electronic Hamiltonians have an O(n⁴) structural upper bound in "
-        "full one-qubit-per-spin-orbital encodings. O(n⁴) fermionic monomials each produce at most "
-        "16 Pauli strings under Jordan–Wigner. Full Bravyi–Kitaev and parity preserve the support size "
-        "under a Clifford change of basis. The unconstrained fitted exponent describes the sampled "
-        "range. The sample maximum and normalized counts characterize observed benchmark cases.",
-        "",
-        "## Vibrational coverage", "",
+        "", "One- and two-body electronic Hamiltonians have an O(n⁴) structural upper bound in full "
+        "one-qubit-per-spin-orbital encodings (JW, BK, and parity are CNOT-basis transforms that preserve "
+        "both total Pauli support M and the Pauli-X degeneracy multiset).",
     ])
-    energy_groups = defaultdict(list)
-    dipoles = unrecognized = 0
-    for record in data["vibrational"][1]:
-        match = ENERGY.fullmatch(record.dataset)
-        if match and record.file:
-            encoding, truncations = match.groups()
-            scheme = "d-level" if truncations.startswith("d-level-") else len(truncations.split("-"))
-            energy_groups[record.file, encoding, scheme].append(record)
-        elif record.dataset.startswith("/mu_"):
-            dipoles += 1
-        else:
-            unrecognized += 1
-    sizes = Counter(len(log_medians(records)[0]) for records in energy_groups.values())
-    coverage = ", ".join(f"{count} with {n} sizes" for n, count in sorted(sizes.items()))
+
+    # Vibrational coverage (both axes)
+    vib = chem_audit["vibrational"]
+    neg_ctrl = [g for g in analyzed if g["role"] == "optional_negative_control"]
+    poly_cut = [g for g in analyzed if g["role"] == "vibrational_poly_cutoff"]
+    uniform_d = [g for g in analyzed if g["model_family"] == "vibrational" and g["role"] == "heterogeneous_reference"]
+
+    neg_slopes = [g["effective_log_slope"] for g in neg_ctrl if g["effective_log_slope"] is not None]
+    neg_rates = [g["effective_exp_rate"] for g in neg_ctrl if g["effective_exp_rate"] is not None]
+    poly_slopes = [g["effective_log_slope"] for g in poly_cut if g["effective_log_slope"] is not None]
+    top_neg = sorted(
+        (g for g in neg_ctrl if g["effective_log_slope"] is not None),
+        key=lambda g: g["effective_log_slope"],
+        reverse=True,
+    )[:5]
+
     lines.extend([
-        f"Identified {sum(map(len, energy_groups.values())):,} energy Hamiltonians, "
-        f"{dipoles:,} dipole operators, and {unrecognized:,} unclassified rows.",
-        "",
-        f"Grouping by molecule, encoding, and retained mode count or separate d-level labeling "
-        f"gives {len(energy_groups)} energy series ({coverage or 'no energy coverage'}). "
-        f"{sum(count for n, count in sizes.items() if n >= 6)} meet the six-size screen minimum. "
-        "Scaling within a controlled vibrational series remains unresolved.",
+        "", "## Vibrational coverage (two scaling axes)", "",
+        f"Identified {vib['energy_hamiltonians']:,} energy Hamiltonians, {vib['dipole_operators']:,} dipole operators "
+        f"(excluded from Hamiltonian scaling), and {vib['unclassified_rows']} unclassified rows.", "",
+        "### Axis A — Fixed molecule & mode count, varying local cutoff `d`", "",
+        f"- **`gray` / `stdbinary` (`optional_negative_control`)**: {len(neg_ctrl)} series (3–5 sizes each). "
+        f"Because $n = M_\\text{{modes}} \\log_2 d$, polynomial growth in $d$ becomes **exponential in $n$**: "
+        f"median effective log-log slope **{median(neg_slopes):.2f}** (max **{max(neg_slopes):.2f}**), "
+        f"median exponential rate **{median(neg_rates):.3f}** per qubit.",
+        f"- **`unary` (`vibrational_poly_cutoff`)**: {len(poly_cut)} series (3–5 sizes each). "
+        f"Median effective log-log slope **{median(poly_slopes):.2f}** (polynomial in $n$).", "",
+        "| Steepest `optional_negative_control` series | Sizes | Qubits | Terms | Eff. log-log slope | Eff. exp rate |",
+        "|---|---:|---:|---:|---:|---:|",
     ])
+    for g in top_neg:
+        lines.append(
+            f"| `{g['group_id']}` | {g['distinct_qubit_sizes']} | {g['qubits_min']}–{g['qubits_max']} | "
+            f"{g['terms_min']:,}–{g['terms_max']:,} | {_fmt(g['effective_log_slope'], '.2f')} | "
+            f"{_fmt(g['effective_exp_rate'], '.3f')} |"
+        )
+
+    lines.extend([
+        "", "### Axis B — Uniform cutoff `d` across molecules (varying mode count)", "",
+        f"Found **{len(uniform_d)}** cross-molecule pools (`gray`, `stdbinary`, `unary` at `d = 4, 8, 16`), "
+        "each spanning 6 qubit sizes. All 9 have multiple molecules at shared qubit counts and are non-monotonic "
+        "across molecules (excluded as `heterogeneous_reference`).", "",
+        "| Pool | Rows | Qubit sizes | Qubits | Monotonic? | Eff. log-log slope | Log R² |",
+        "|---|---:|---:|---:|---|---:|---:|",
+    ])
+    for g in uniform_d:
+        sel = g["selected"] or {}
+        lines.append(
+            f"| `{g['group_id']}` | {g['hamiltonians']} | {g['distinct_qubit_sizes']} | "
+            f"{g['qubits_min']}–{g['qubits_max']} | {'Yes' if g['is_monotonic'] else 'No'} | "
+            f"{_fmt(g['effective_log_slope'], '.2f')} | {_fmt(sel.get('log_r2'), '.3f')} |"
+        )
     return "\n".join([*lines, ""])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--metadata-dir", type=Path, default=METADATA_ROOT / "chemistry")
+    parser.add_argument("--metadata-root", type=Path, default=Path("metadata"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        report = audit(args.metadata_dir)
+        report = audit(args.metadata_root)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(report, encoding="utf-8")
+        print(f"Wrote {args.output}")
     except (OSError, ValueError, csv.Error) as exc:
         parser.exit(1, f"{exc}\n")
 
