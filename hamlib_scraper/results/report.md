@@ -1,112 +1,68 @@
-# HamLib term-count scaling
+# HamLib term-count scaling (unified controlled-series analysis)
 
-The directory-level screen compares finite-range predictive fits. Structural bounds follow from the Hamiltonian and encoding. The screen alone cannot establish asymptotic scaling. Pooled fits summarize mixed instances. The controlled benchmark series hold physical and encoding settings fixed.
+## Scope & access-model caveats
 
-## HamLib chemistry term-count scaling
+- **Scope**: Physics and chemistry collections only (`chemistry` and `condensedmatter`), metadata CSVs only, no hardcoded $(n, k)$ cutoff filter.
+- **Uniqueness guarantee**: Every `primary`, `variant`, `cross_geometry`, `optional_negative_control`, and `vibrational_poly_cutoff` group contains **strictly 1 instance per `nqubits`**. Identical coupling/encoding duplicates are collapsed deterministically (`JW` canonical for fermionic encodings; `h=1`, `U=4`, `U=10` canonical for nonzero couplings; `h=0` and `U=0` kept separate).
+- **Access-model caveat**: HamLib stores Hamiltonians already expanded in the Pauli basis (`QubitOperator`). Benchmarking `SparsePauliOracle` on these instances validates runtime and query scaling against realistic structured $(x, z, \alpha)$ spectra, not an end-to-end speedup when the Pauli expansion is unknown.
+- **Finite-range fits**: Predictive log-space fits verify scaling across the observed size range; asymptotic bounds follow from the Hamiltonian structure and encoding.
 
-33 families and 3,678 encoded Hamiltonians.
+## Summary of analyzed groups
 
-3 families met the 6-size minimum for screening. 0 were flagged for possible super-polynomial growth.
+Total deduplicated groups: **513** (11 `primary`, 6 curated `variant` contrasts, 71 `optional_negative_control`, 11 `heterogeneous_reference`).
 
-A candidate must reduce both holdout errors by at least 10%. Each error is compared with the best polynomial-scaling baseline for that metric.
+Status counts: `descriptive_only`: 155, `heterogeneous_pool`: 11, `insufficient_sizes`: 19, `verified_polynomial`: 328.
 
-Fits use the median positive term count at each qubit size. Each size has equal weight.
+Scaling regimes: `cubic`: 18, `exponential_control`: 71, `high_poly`: 2, `linear`: 312, `power_law`: 28, `quadratic`: 1, `quartic`: 62, `unknown`: 19.
 
-[HamLib metadata source](https://portal.nersc.gov/cfs/m888/dcamps/hamlib/chemistry/)
+## Primary PoC benchmark families
 
-| Family | Hamiltonians | Qubit sizes | Fitted function | Log R² | CV log RMSE | Largest-size log error | Status |
-|---|---:|---:|---|---:|---:|---:|---|
-| electronic/bond_breaking | 297 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H10_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H10_pyramid | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H10_ring | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H10_sheet | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H12_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H12_pyramid | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H12_ring | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H12_sheet | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H14_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H14_pyramid | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H14_ring | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H14_sheet | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H16_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H16_pyramid | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H16_ring | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H16_sheet | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H18_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H20_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H24_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H28_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H2_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H32_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H36_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H40_linear | 3 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H4_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H50_linear | 3 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H60_linear | 3 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H6_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/hydrogen_data/H8_linear | 48 | 1 | — | — | — | — | One positive-term qubit size |
-| electronic/standard | 270 | 18 | `T(n) = 3911.29 x^(4.47759) exp(0.513771 (1/x - 1)), x = n / 20.6619` | 0.995 | 0.261 | 0.235 | No super-polynomial signal |
-| electronic/transition_metals | 165 | 18 | `T(n) = 256779 x^(3.287), x = n / 50.3009` | 0.966 | 0.316 | 0.0248 | No super-polynomial signal |
-| vibrational | 1,689 | 70 | `T(n) = 334.423 x^(1.48895), x = n / 38.8878` | 0.196 | 3.47 | 9.01 | No super-polynomial signal |
+All 11 primary families pass `verified_polynomial`, are strictly monotonic (`is_monotonic = True`), and have 1 exact HDF5 instance per qubit size in [benchmark_instances.csv](benchmark_instances.csv).
 
-Cross-validation holds out one size at a time. Largest-size error is the absolute log prediction error when training on smaller sizes only.
+| Family ID | Regime | Sizes | Qubits | Fitted b [LOO range] | Fixed law (tail RMSE) | Log R² | `one_norm` b | Cap viol. | Collapsed |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|
+| `bosehubbard_1d_pbc_U10_gray_d4` | linear | 52 | 4–2000 | 1.015 [0.999, 1.016] | 17.3·n (0.0106) | 0.9973 | 1.00 | — | 5× |
+| `bosehubbard_1d_pbc_U10_gray_d8` | linear | 52 | 6–3000 | 1.018 [1.000, 1.019] | 96.8·n (0.0135) | 0.9965 | 1.00 | — | 5× |
+| `bosehubbard_1d_pbc_U10_unary_d4` | linear | 52 | 8–4000 | 1.017 [1.000, 1.019] | 18.3·n (0.0127) | 0.9967 | 1.00 | — | 5× |
+| `fermihubbard_1d_pbc_U4_jw` | linear | 52 | 4–2000 | 1.002 [0.995, 1.003] | 3.51·n (0.0017) | 0.9995 | 1.00 | 0 | 15× |
+| `fermihubbard_2d_triag_pbc_U4_jw` | linear | 40 | 30–1936 | 0.999 [0.999, 0.999] | 7.5·n (0.0006) | 1.0000 | 1.00 | 0 | 15× |
+| `heisenberg_1d_pbc_h1` | linear | 52 | 2–1000 | 1.013 [1.000, 1.014] | 3.96·n (0.0096) | 0.9983 | 1.01 | 0 | 6× |
+| `heisenberg_2d_triag_pbc_h1` | linear | 40 | 15–968 | 1.000 [1.000, 1.000] | 10·n (0.0000) | 1.0000 | 1.00 | 0 | 6× |
+| `hydrogen_linear_R1.0_sto6g_jw` | quartic | 17 | 4–120 | 3.971 [3.963, 4.015] | 0.0461·n⁴ (0.0006) | 1.0000 | 2.18 | — | 3× |
+| `tfim_1d_pbc_h0` | linear | 52 | 2–1000 | 1.019 [1.000, 1.020] | 0.987·n (0.0141) | 0.9963 | 1.02 | 0 | 1× |
+| `tfim_1d_pbc_h1` | linear | 52 | 2–1000 | 1.008 [1.000, 1.008] | 1.99·n (0.0059) | 0.9993 | 1.01 | 0 | 8× |
+| `tfim_2d_triag_pbc_h1` | linear | 40 | 15–968 | 1.000 [1.000, 1.000] | 4·n (0.0000) | 1.0000 | 1.00 | 0 | 8× |
 
-[Per-size counts and maxima](size_summary.csv) include log10(M / 4^n), the log fraction of the Pauli basis occupied at the sample maximum. Zero maxima have no finite log fraction.
+See [benchmark_families.csv](benchmark_families.csv) for full metrics and [benchmark_instances.csv](benchmark_instances.csv) for exact `(File, Dataset, nqubits, terms, one_norm)` rows.
 
-Fully encoded one- and two-body electronic Hamiltonians have a structural O(n⁴) Pauli support bound. The standard-family fit is descriptive over the observed range. The vibrational directory pools energy Hamiltonians, dipole operators, molecules, encodings, and basis truncations. Its pooled fit is descriptive.
+## Curated variant contrasts
 
-[Chemistry validation and controlled hydrogen series](chemistry_validation.md)
+| Family ID | Regime | Sizes | Qubits | Fitted b [LOO range] | Fixed law (tail RMSE) | Log R² | `one_norm` b | Cap viol. | Collapsed |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|
+| `bosehubbard_1d_pbc_U10_stdbinary_d4` | linear | 52 | 4–2000 | 1.015 [0.999, 1.016] | 17.3·n (0.0106) | 0.9973 | 1.00 | — | 5× |
+| `bosehubbard_1d_pbc_U10_unary_d8` | linear | 52 | 16–8000 | 1.018 [1.000, 1.020] | 49.1·n (0.0137) | 0.9965 | 1.00 | — | 5× |
+| `fermihubbard_1d_pbc_U0_jw` | linear | 52 | 4–2000 | 1.019 [1.000, 1.020] | 1.97·n (0.0141) | 0.9963 | 1.02 | 0 | 3× |
+| `heisenberg_1d_pbc_h0` | linear | 52 | 2–1000 | 1.019 [1.000, 1.020] | 2.96·n (0.0141) | 0.9963 | 1.02 | 0 | 1× |
+| `hydrogen_linear_R1.5_sto6g_jw` | quartic | 14 | 4–72 | 3.956 [3.944, 4.015] | 0.0461·n⁴ (0.0051) | 1.0000 | 2.17 | — | 3× |
+| `tfim_2d_triag_pbc_h0` | linear | 40 | 15–968 | 1.000 [1.000, 1.000] | 3·n (0.0000) | 1.0000 | 1.00 | 0 | 1× |
 
-## HamLib condensed matter term-count scaling
+### Condensed-matter deduplication & structural caps
 
-4 families and 51,492 encoded Hamiltonians.
+| Model | Total series | Unique series | Collapsed | Structural cap | Violations |
+|---|---:|---:|---:|---|---:|
+| `bosehubbard` | 840 | 168 | 672 | O(n) at fixed d, enc | — |
+| `fermihubbard` | 504 | 56 | 448 | 7.5n + 1 | 0 |
+| `heisenberg` | 182 | 52 | 130 | 10n | 0 |
+| `tfim` | 234 | 52 | 182 | 4n | 0 |
 
-4 families met the 6-size minimum for screening. 0 were flagged for possible super-polynomial growth.
+### Open-boundary (`nonpbc`) finite-size diagnostic
 
-A candidate must reduce both holdout errors by at least 10%. Each error is compared with the best polynomial-scaling baseline for that metric.
+Across 48 controlled 2D/3D `nonpbc` series, accounting for the surface term $M = c_1 n + c_2 n^{(d-1)/d}$ reduces median tail log RMSE from **0.0692** (pure $cn$) to **0.0001**. Worst unadjusted case: `bosehubbard_3d_grid_nonpbc_U120_unary_d8` (pure `0.245` → boundary-corrected `0.000`).
 
-Fits use the median positive term count at each qubit size. Each size has equal weight.
+## Excluded & negative-control series
 
-[HamLib metadata source](https://portal.nersc.gov/cfs/m888/dcamps/hamlib/condensedmatter/)
-
-| Family | Hamiltonians | Qubit sizes | Fitted function | Log R² | CV log RMSE | Largest-size log error | Status |
-|---|---:|---:|---|---:|---:|---:|---|
-| bosehubbard | 23,780 | 913 | `T(n) = 86411.9 x^(1.03156) exp(-0.00559919 (1/x - 1)), x = n / 1219.54` | 0.76 | 0.765 | 1.14 | No super-polynomial signal |
-| fermihubbard | 14,688 | 364 | `T(n) = 3225.59 x^(0.990827) exp(-0.00682882 (1/x - 1)), x = n / 615.376` | 0.974 | 0.212 | 0.219 | No super-polynomial signal |
-| heisenberg | 5,698 | 364 | `T(n) = 2044.87 x^(0.984782) exp(-0.00955658 (1/x - 1)), x = n / 307.688` | 0.966 | 0.25 | 0.264 | No super-polynomial signal |
-| tfim | 7,326 | 364 | `T(n) = 883.676 x^(0.991634) exp(-0.00652843 (1/x - 1)), x = n / 307.688` | 0.978 | 0.196 | 0.199 | No super-polynomial signal |
-
-Cross-validation holds out one size at a time. Largest-size error is the absolute log prediction error when training on smaller sizes only.
-
-[Per-size counts and maxima](condensedmatter/size_summary.csv) include log10(M / 4^n), the log fraction of the Pauli basis occupied at the sample maximum. Zero maxima have no finite log fraction.
-
-### Lattice benchmark suitability
-
-Series fix the lattice, boundary, transverse width for ribbons, coupling, encoding, and cutoff. With at least six positive sizes, the largest three are held out together. The [series diagnostics](condensedmatter/lattice_series.csv) compare predictions from a fixed linear law and a fitted power law. Related coupling and encoding variants can give identical term counts.
-
-| Model | Series | Held-out series | Unclassified rows | Max M | Max M/n | Median linear log RMSE | Median power log RMSE | Structural cap | Violations |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| bosehubbard | 840 | 780 | 0 | 696001 | 290 | 0.0052 | 0.00411 | — | — |
-| fermihubbard | 504 | 468 | 0 | 22425 | 7.56 | 0.00309 | 0.00295 | 7.5n + 1 | 0 |
-| heisenberg | 182 | 182 | 0 | 13453 | 10 | 0.00492 | 0.00379 | 10n | 0 |
-| tfim | 234 | 234 | 0 | 6279 | 4 | 0.00373 | 0.00285 | 4n | 0 |
-
-### Periodic 1D benchmark fits
-
-These periodic 1D series compare M(n) = c n with M(n) = a nᵇ. Both models use the smaller sizes for training. Errors are natural-log RMSE on the three largest sizes.
-
-| Model | Coupling, encoding, cutoff | Qubits | Linear fit M(n) | Linear error | Power error |
-|---|---|---:|---:|---:|---:|
-| bosehubbard | U-10, gray, 8 | 6–3000 | 96.686 n | 0.0135 | 0.0512 |
-| fermihubbard | U-4, jw | 4–2000 | 3.5064 n | 0.00166 | 0.0101 |
-| heisenberg | h-1 | 2–1000 | 3.9618 n | 0.00959 | 0.0361 |
-| tfim | h-1 | 2–1000 | 1.9883 n | 0.00587 | 0.0221 |
-
-Fermi–Hubbard has 4,896 complete encoding triplets with equal counts across 4,896 matched keys.
-
-The spin and Fermi–Hubbard caps use at most six neighbors, with one qubit per spin and two qubits per Fermi–Hubbard site. The listed Fermi–Hubbard cap assumes full Jordan–Wigner, Bravyi–Kitaev, or parity encoding.
-
-Bose–Hubbard has a linear structural bound at fixed cutoff and encoding on bounded-degree lattices. Its prefactor depends on the local Pauli expansion.
-
-These results describe reported output term counts. Runtime benchmarking requires the algorithm's input representation and separate measurements.
+- **`optional_negative_control` (vibrational `gray`/`stdbinary` cutoff sweeps)**: 71 series (3–5 sizes each; median effective log-log slope **7.85** — exponential in $n$ with local cutoff $d$). Excluded from primary PoC list; retained in [excluded_series.csv](excluded_series.csv).
+- **`heterogeneous_reference` (cross-molecule pools)**: 11 pools (`electronic_standard_jw`, `electronic_transition_metals_jw`, and 9 uniform-$d$ vibrational pools). Multiple instances share the same `nqubits`.
+- Full table: [excluded_series.csv](excluded_series.csv).
+- Chemistry-specific audit: [chemistry_validation.md](chemistry_validation.md).
+- All groups & models: [group_summary.csv](group_summary.csv), [model_comparison.csv](model_comparison.csv), [size_summary.csv](size_summary.csv).
