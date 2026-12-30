@@ -1,12 +1,65 @@
 from pauli_decomposition import PauliTerm, SparsePauliOracle, Label, pauli_decompose, compare_decompositions
 from qiskit.quantum_info import SparsePauliOp, PauliList
-from scipy.sparse.linalg import eigsh
+from scipy.sparse.linalg import eigsh, expm_multiply
 
 import numpy as np
 import sys
 import h5py
 import re
 import os
+import matplotlib.pyplot as plt
+
+def compare_time_evolution(
+    original,
+    recovered,
+    T_final,
+    dt,
+    vec
+):
+    vec = np.asarray(vec, dtype=complex)
+
+    if original.shape != recovered.shape:
+        raise ValueError("Hamiltonians must have matching dimensions")
+
+    if original.shape[0] != len(vec):
+        raise ValueError("State vector dimension mismatch")
+
+    norm = np.linalg.norm(vec)
+
+    if norm == 0:
+        raise ValueError("Initial state must be non-zero")
+
+    vec = vec / norm
+
+    times = np.arange(0, T_final, dt)
+
+    states_original = expm_multiply(
+        -1j * original,
+        vec,
+        start=0,
+        stop=times[-1],
+        num=len(times),
+        endpoint=True
+    )
+
+    states_recovered = expm_multiply(
+        -1j * recovered,
+        vec,
+        start=0,
+        stop=times[-1],
+        num=len(times),
+        endpoint=True
+    )
+
+    overlaps = np.einsum(
+        'ti,ti->t',
+        states_original.conj(),
+        states_recovered
+    )
+
+    fidelity = np.abs(overlaps)**2
+
+    return fidelity, times
 
 def parse_ops_str(ops_str: str) -> tuple[int, int]:
     x = 0
@@ -136,18 +189,37 @@ def main():
             print(f"k={k}, queries={oracle.query_count}, success={residual_check_passed}") 
             comparison = compare_decompositions(oracle.alpha, recovered)
             print(comparison)
-
-            if residual_check_passed:
+            if not residual_check_passed:
                 matrix = operator.to_matrix(sparse=True)
-                eigenvalues_orig, eigenvectors = eigsh(matrix, k=k, which="SA")
-                ground_energy = eigenvalues_orig[0]
 
                 recovered_operator = bsf_to_psd(recovered, num_qubits)
                 recovered_matrix = recovered_operator.to_matrix(sparse=True)
-                eigenvalues_recv, eigenvectors = eigsh(recovered_matrix, k=k, which="SA")
-                recovered_ground_energy = eigenvalues_recv[0]
 
-                print(f"energy error: {abs(ground_energy - recovered_ground_energy)}")
+                rng = np.random.default_rng(42)
+
+                vec = (rng.standard_normal(2**num_qubits) + 1j * rng.standard_normal(2**num_qubits))
+
+                vec /= np.linalg.norm(vec)
+
+                fidelity, times = compare_time_evolution(
+                    matrix,
+                    recovered_matrix,
+                    T_final=10,
+                    dt=0.01,
+                    vec=vec
+                )
+
+                plt.plot(times, fidelity)
+
+                plt.xlabel("Time")
+                plt.ylabel("State Fidelity")
+                plt.title(f"Recovered Hamiltonian Dynamics for {filename_arr[0]} k={k} (imperfect recovery)")
+
+                plt.ylim(0, 1.05)
+                plt.grid()
+                plt.savefig(f"graphs/{filename_arr[0]}_k{k}_fail.png")
+                plt.close()
+            else:
                 break
     
 if __name__ == "__main__":
