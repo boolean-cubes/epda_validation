@@ -417,7 +417,8 @@ def _load_chemistry_groups(chem_dir):
 
 
 def _cm_group_id(model, series):
-    parts = [model, series.lattice.lower().replace("-", "_"), series.boundary]
+    lattice_label = "1d" if series.lattice == "1D-grid" else series.lattice.lower().replace("-", "_")
+    parts = [model, lattice_label, series.boundary]
     if series.shape.startswith("fixed width "):
         parts.append("w" + series.shape.removeprefix("fixed width "))
     parts.append(series.coupling.replace("-", ""))
