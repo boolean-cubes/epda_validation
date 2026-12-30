@@ -205,7 +205,7 @@ def coverage_page(pdf, analysis):
 
 def overlay_page(pdf, primary):
     fig, ax = plt.subplots(figsize=(11.7, 7.8))
-    fig.subplots_adjust(top=0.86, left=0.10, right=0.72, bottom=0.12)
+    fig.subplots_adjust(top=0.86, left=0.09, right=0.66, bottom=0.12)
     fig.suptitle("Primary PoC benchmark families — comparative scaling", fontsize=18, y=0.95)
 
     for idx, g in enumerate(primary):
@@ -318,10 +318,10 @@ def negative_control_page(pdf, groups):
     fig, axes = plt.subplots(1, len(pairs), figsize=(11.7, 7.2))
     if len(pairs) == 1:
         axes = [axes]
-    fig.subplots_adjust(top=0.80, bottom=0.18, left=0.09, right=0.96, wspace=0.24)
+    fig.subplots_adjust(top=0.76, bottom=0.14, left=0.09, right=0.96, wspace=0.24)
     fig.suptitle("Vibrational cutoff negative controls — Gray (exp) vs Unary (poly)", fontsize=16, y=0.94)
     fig.text(
-        0.09, 0.87,
+        0.09, 0.875,
         "Excluded from primary PoC benchmark list (3–5 sizes per molecule). Shown to illustrate how binary/Gray\n"
         "encoding violates the Pauli-sparse promise as local cutoff d grows (n = M_modes · log₂ d).",
         fontsize=10, va="top", color="#334455",

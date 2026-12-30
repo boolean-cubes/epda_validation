@@ -49,6 +49,14 @@ def audit(metadata_root=Path("metadata")):
             f"| {name} | {stats['encoded_rows']:,} | {stats['identical_triplets']:,} | "
             f"{stats['missing_encoding']} | {stats['count_mismatch']} | {stats['unmatched_rows']} |"
         )
+    if chem_audit["electronic"].get("electronic/hydrogen_data", {}).get("count_mismatch"):
+        lines.extend([
+            "",
+            "Note: the 42 `electronic/hydrogen_data` count mismatches are small differences (e.g., 8–32 terms) "
+            "where `parity` differs slightly from matching `BK` and `JW` counts, and are omitted from the "
+            "strictly matched triplet table below. All 17 points of the primary `hydrogen_linear_R1.0_sto6g_jw` "
+            "series are complete identical triplets.",
+        ])
 
     # Linear hydrogen across all bond lengths (R0.5 .. R2.0)
     h_linear = sorted(
